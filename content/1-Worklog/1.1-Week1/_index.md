@@ -1,63 +1,62 @@
 ---
 title: "Week 1 Worklog"
-date: 2026-10-09
+date: 2026-10-02
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-## Daily Worklog — Friday, 9 October 2026
+## Daily Worklog — Remote Self-Study & Preparation (Friday, 2 October 2026)
 
-**Topic:** Creating an AWS account and getting started with AWS account management.
+**Topic:** Reviewing Cloud Computing fundamentals from previous university courses and studying the FCAJ internship program, rules, and expectations.
 
 ### Activities
 
-- Attended the internship office and created an AWS account for learning and hands-on practice.
-- Studied and worked through the first four tutorials in the First Cloud Journey learning path:
-  - **AWS Account:** Explored AWS accounts, the management console, and introductory AWS Free Tier material.
-  - **AWS Budgets:** Studied budget management, cost tracking, and alert configuration through the tutorial.
-  - **AWS Support:** Learned about support plans, accessing Support Center, and the process for submitting support requests.
-  - **AWS IAM:** Studied users, groups, policies, roles, and resource access management.
+- **Reviewing Cloud Computing fundamentals:**
+  - Revisited cloud service models (IaaS, PaaS, SaaS) and deployment models (Public Cloud, Private Cloud, Hybrid Cloud).
+  - Reviewed AWS Global Infrastructure concepts (Regions, Availability Zones, Edge Locations) and the AWS Shared Responsibility Model between AWS and customers.
+  - Refreshed core AWS service categories including Compute (EC2, Lambda), Storage (S3, EBS), Networking (VPC), Database (RDS, DynamoDB), and Security (IAM).
+- **Studying the First Cloud AI Journey (FCAJ) program and rules:**
+  - Read the FCAJ internship handbook (`hcm-rules.awsfcaj.com/internship`): Portal account setup, booking office visits before 17:00 the day prior, Bitexco Floor 26 arrival and security check-in (`08:30–09:00`), manual Portal check-in/check-out windows, and the `17:00` end-of-day rule.
+  - Noted dress code, workspace conduct, pantry rules, and graduation criteria: at least 10 office sessions, 3 community events with clear check-in photos, 3 technical blogs on AWS Study Group, and a bilingual Vietnamese/English Workshop.
+- **Previewing the learning path and preparing local tools:**
+  - Previewed the First Cloud Journey roadmap (`cloudjourney.awsfcaj.com`) and prepared local tools (Chrome, VS Code) ahead of the first office session in Week 2.
 
 ### Results and lessons learned
 
-- Created an AWS account for subsequent hands-on exercises.
-- Gained initial familiarity with AWS cost management, support, and access control tools.
-- Recognized the importance of managing costs and access permissions from the beginning.
+- Reconnected theoretical Cloud Computing knowledge from university coursework with AWS service terminology ahead of hands-on labs.
+- Understood all scheduling, attendance, and office conduct requirements before attending the Bitexco office in person.
 
 ### References
 
-1. [Creating Your First AWS Account](https://000001.awsstudygroup.com/)
-2. [Managing Costs with AWS Budgets](https://000007.awsstudygroup.com/)
-3. [Getting Help with AWS Support](https://000009.awsstudygroup.com/)
-4. [Access Management with AWS IAM](https://000002.awsstudygroup.com/)
+1. [FCAJ Internship Handbook](https://hcm-rules.awsfcaj.com/internship)
+2. [Overview of Amazon Web Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html)
+3. [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+4. [The First Cloud Journey Learning Path](https://cloudjourney.awsfcaj.com/)
 
 ---
 
-## Weekly Worklog — 5–9 October 2026
+## Weekly Worklog — 28 September–02 October 2026
 
 ### Weekly objectives
 
-- Prepare an AWS account for the internship.
-- Learn the foundations of cost management, support, and access control.
+- Refresh core Cloud Computing concepts studied in earlier semesters.
+- Understand the FCAJ internship program structure, office regulations, and completion criteria.
+- Prepare local tools and preview the roadmap before creating an AWS account in Week 2.
 
 ### Activities completed
 
 | Date | Activity | Reference |
 |---|---|---|
-| 9 October 2026 | Created an AWS account and explored the AWS learning environment. | [AWS Account](https://000001.awsstudygroup.com/) |
-| 9 October 2026 | Studied and worked through the budget management tutorial. | [AWS Budgets](https://000007.awsstudygroup.com/) |
-| 9 October 2026 | Learned about support services and the support request process. | [AWS Support](https://000009.awsstudygroup.com/) |
-| 9 October 2026 | Studied and worked through the identity and access management tutorial. | [AWS IAM](https://000002.awsstudygroup.com/) |
+| 28–29 September 2026 | Reviewed the FCAJ program overview, Portal booking workflow, and Bitexco Floor 26 office regulations. | [FCAJ Internship Handbook](https://hcm-rules.awsfcaj.com/internship) |
+| 30 September–01 October 2026 | Self-reviewed Cloud Computing fundamentals (IaaS/PaaS/SaaS, AWS Global Infrastructure, Shared Responsibility Model, and core service groups). | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
+| 02 October 2026 | Previewed the First Cloud Journey learning path and prepared local tools for the first office session. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
 
 ### Weekly results
 
-- Obtained an AWS account for continued learning and practice.
-- Covered the four introductory topics in the First Cloud Journey learning path.
-- Developed an initial understanding of the different purposes of AWS Budgets, AWS Support, and IAM.
-- Built a foundation for upcoming networking and server lessons.
+- Built a clear overview of the 12-week internship milestones (office attendance, community events, blog posts, and Workshop delivery).
+- Refreshed foundational cloud concepts to hit the ground running in Week 2.
 
 ### Areas for further study
 
-- Review how IAM policies and roles determine access permissions.
-- Continue developing familiarity with cost monitoring during hands-on practice.
+- Prepare required details to create an AWS Free Tier account, configure AWS Budgets, and practice IAM fundamentals in Week 2.

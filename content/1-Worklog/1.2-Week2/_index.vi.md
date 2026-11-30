@@ -1,58 +1,63 @@
 ---
 title: "Worklog Tuần 2"
-date: 2026-10-16
+date: 2026-10-09
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-## Daily Worklog — Thứ Sáu, 16/10/2026
+## Daily Worklog — Thứ Sáu, 09/10/2026
 
-**Nội dung:** Học và thực hành về Amazon VPC và Amazon EC2.
+**Nội dung:** Khởi tạo tài khoản và làm quen với quản lý tài khoản AWS.
 
 ### Công việc đã thực hiện
 
-- Tiếp tục lộ trình First Cloud Journey với hai bài học kế tiếp: Amazon VPC và Amazon EC2.
-- **Amazon VPC:** Tìm hiểu môi trường mạng riêng trên AWS, các thành phần Subnet, Route Table, Internet Gateway và cơ chế kiểm soát lưu lượng qua Security Group, Network ACL.
-- **Amazon EC2:** Tìm hiểu dịch vụ máy chủ ảo, các lựa chọn cấu hình instance và quy trình khởi tạo, kết nối theo tài liệu.
-- Thực hành theo hướng dẫn của hai bài lab, tập trung vào mối liên hệ giữa cấu hình mạng và khả năng truy cập máy chủ.
+- Lên văn phòng thực tập và tạo tài khoản AWS để phục vụ quá trình học tập, thực hành.
+- Học và thực hành theo bốn bài đầu trong lộ trình First Cloud Journey:
+  - **AWS Account:** Làm quen với tài khoản AWS, giao diện quản lý và nội dung giới thiệu AWS Free Tier.
+  - **AWS Budgets:** Tìm hiểu quản lý ngân sách, theo dõi chi phí và thiết lập cảnh báo theo hướng dẫn.
+  - **AWS Support:** Tìm hiểu các gói hỗ trợ, cách truy cập Support Center và quy trình gửi yêu cầu hỗ trợ.
+  - **AWS IAM:** Tìm hiểu User, Group, Policy, Role và cách quản lý quyền truy cập tài nguyên.
 
 ### Kết quả và bài học
 
-- Bước đầu hiểu vai trò của VPC trong việc tổ chức môi trường mạng cho tài nguyên AWS.
-- Làm quen với cách triển khai và quản lý máy chủ ảo bằng Amazon EC2.
-- Nhận biết rằng khả năng kết nối đến EC2 phụ thuộc vào cấu hình mạng và các quy tắc truy cập liên quan.
+- Đã tạo tài khoản AWS phục vụ các bài thực hành tiếp theo.
+- Bước đầu làm quen với các công cụ quản lý chi phí, hỗ trợ và phân quyền trên AWS.
+- Nhận thức được việc kiểm soát chi phí và quyền truy cập cần được quan tâm ngay từ khi bắt đầu sử dụng tài khoản.
 
 ### Tài liệu tham khảo
 
-1. [Networking Essentials with Amazon VPC](https://000003.awsstudygroup.com/)
-2. [Compute Essentials with Amazon EC2](https://000004.awsstudygroup.com/)
+1. [Creating Your First AWS Account](https://000001.awsstudygroup.com/)
+2. [Managing Costs with AWS Budgets](https://000007.awsstudygroup.com/)
+3. [Getting Help with AWS Support](https://000009.awsstudygroup.com/)
+4. [Access Management with AWS IAM](https://000002.awsstudygroup.com/)
 
 ---
 
-## Weekly Worklog — 12–16/10/2026
+## Weekly Worklog — 05–09/10/2026
 
 ### Mục tiêu trong tuần
 
-- Tiếp cận kiến thức nền tảng về mạng trên AWS.
-- Làm quen với Amazon EC2 và mối liên hệ giữa tài nguyên tính toán với môi trường mạng.
+- Chuẩn bị tài khoản AWS cho quá trình thực tập.
+- Tiếp cận các kiến thức nền tảng về quản lý chi phí, hỗ trợ và kiểm soát truy cập.
 
 ### Công việc đã thực hiện
 
-| Thời gian | Nội dung | Tài liệu |
+| Ngày | Nội dung | Tài liệu |
 |---|---|---|
-| Trong tuần, gồm ngày 16/10/2026 | Học và thực hành theo bài Amazon VPC; tìm hiểu các thành phần mạng, định tuyến và kiểm soát truy cập. | [Amazon VPC](https://000003.awsstudygroup.com/) |
-| Trong tuần, gồm ngày 16/10/2026 | Học và thực hành theo bài Amazon EC2; tìm hiểu cấu hình máy chủ ảo và cách kết nối theo hướng dẫn. | [Amazon EC2](https://000004.awsstudygroup.com/) |
+| 09/10/2026 | Tạo tài khoản AWS và làm quen với môi trường học tập trên AWS. | [AWS Account](https://000001.awsstudygroup.com/) |
+| 09/10/2026 | Học và thực hành theo bài hướng dẫn quản lý ngân sách. | [AWS Budgets](https://000007.awsstudygroup.com/) |
+| 09/10/2026 | Tìm hiểu dịch vụ hỗ trợ và quy trình yêu cầu hỗ trợ. | [AWS Support](https://000009.awsstudygroup.com/) |
+| 09/10/2026 | Học và thực hành theo bài hướng dẫn quản lý danh tính, quyền truy cập. | [AWS IAM](https://000002.awsstudygroup.com/) |
 
 ### Kết quả đạt được
 
-- Tiếp tục lộ trình học tập với hai chủ đề về mạng và tính toán trên AWS.
-- Bước đầu phân biệt chức năng của VPC, Subnet, Route Table và Security Group.
-- Hiểu mối liên hệ giữa vị trí triển khai EC2 trong mạng và khả năng kết nối đến instance.
-- Mở rộng kiến thức từ quản lý tài khoản, chi phí và quyền truy cập sang môi trường triển khai tài nguyên.
+- Có tài khoản AWS để tiếp tục học và thực hành.
+- Đã tiếp cận bốn chủ đề mở đầu của lộ trình First Cloud Journey.
+- Bước đầu phân biệt vai trò của AWS Budgets, AWS Support và IAM trong quá trình sử dụng AWS.
+- Xây dựng nền tảng để chuyển sang các bài học về mạng và máy chủ.
 
 ### Nội dung cần củng cố
 
-- Ôn lại sự khác nhau giữa Security Group và Network ACL.
-- Củng cố cách đọc cấu hình định tuyến và kiểm tra các điều kiện kết nối tới EC2.
-- Rà soát tài nguyên sau mỗi buổi thực hành để quản lý chi phí.
+- Ôn lại cách xác định quyền truy cập thông qua IAM Policy và IAM Role.
+- Tiếp tục làm quen với việc theo dõi chi phí trong quá trình thực hành.

@@ -1,57 +1,65 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-06
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+## Daily Worklog — Self-Study (02–06 November 2026)
 
-### Week 6 Objectives:
+**Topic:** Remote self-study reviewing multi-tier architecture, exploring Amazon S3 and Amazon CloudWatch, and studying FCAJ internship rules and the Hugo report template.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Activities
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+- **Reviewing Week 5 multi-tier architecture:**
+  - Consolidated how VPC, Public/Private Subnets, Application Load Balancer, EC2 Auto Scaling Group, and Amazon RDS connect together.
+  - Documented Security Group chaining patterns (allowing traffic only from ALB to EC2, and from EC2 to RDS) and resource teardown order to avoid unintended billing.
+- **Self-studying Amazon S3 & Amazon CloudWatch:**
+  - **Amazon S3:** Studied bucket organization, access control via Bucket Policies, Static Website Hosting, Versioning, and S3 Lifecycle rules for transitioning or expiring old objects to optimize storage costs.
+  - **Amazon CloudWatch:** Studied collecting application logs with CloudWatch Logs, tracking CPU and network metrics, and configuring Alarms for operational and billing thresholds.
+- **Reviewing FCAJ rules and Workshop report template:**
+  - Read the FCAJ internship guidelines and scoring rubric (05/11/2026 version) to track office attendance, community event, blog, and technical Workshop requirements.
+  - Cloned and explored the `fcj-workshop-template` Hugo repository locally, getting familiar with `content/`, `static/images/`, and the bilingual `_index.vi.md` / `_index.md` convention.
 
+### Results and lessons learned
 
-### Week 6 Achievements:
+- Understood Amazon S3's role for both scalable unstructured object storage and low-cost static website hosting.
+- Learned how CloudWatch Logs and Alarms provide automated visibility into system health instead of relying solely on manual console checks.
+- Mapped out the grading rubric and the 7 required report sections to keep weekly records structured.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### References
 
-* Successfully created and configured an AWS Free Tier account.
+1. [Amazon S3 User Guide](https://docs.aws.amazon.com/s3/)
+2. [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/cloudwatch/)
+3. [The First Cloud Journey Learning Path](https://cloudjourney.awsfcaj.com/)
+4. [FCAJ Rules and Guidelines](https://hcm-rules.awsfcaj.com/)
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+---
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+## Weekly Worklog — 02–06 November 2026
 
-* Used AWS CLI to perform basic operations such as:
+### Weekly objectives
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- Reinforce foundational knowledge of VPC, EC2, ALB, Auto Scaling, and RDS from the previous weeks.
+- Complete self-study modules on object storage (Amazon S3) and monitoring (Amazon CloudWatch).
+- Understand the FCAJ reporting workflow, bilingual Markdown structure, and evaluation criteria.
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Activities completed
+
+| Date | Activity | Reference |
+|---|---|---|
+| 02–03 November 2026 | Self-reviewed multi-tier architecture (VPC, ALB, EC2 Auto Scaling, RDS) and safe resource cleanup ordering. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 04–05 November 2026 | Self-studied Amazon S3 (Static Website Hosting, Bucket Policy, Lifecycle) and Amazon CloudWatch (Logs, Metrics, Alarms). | [Amazon S3 Docs](https://docs.aws.amazon.com/s3/) |
+| 06 November 2026 | Reviewed FCAJ internship rules and tested the local Hugo environment with the bilingual report template. | [FCAJ Rules](https://hcm-rules.awsfcaj.com/) |
+
+### Weekly results
+
+- Consolidated foundational AWS networking, compute, and database concepts ahead of the CLI automation session.
+- Prepared the local Hugo/Markdown documentation environment and completed worklog entries for the first five weeks.
+- Clarified security and cost-optimization baselines (Least Privilege IAM, no hard-coded credentials) for the upcoming Workshop project.
+
+### Areas for further study
+
+- Practice automating resource creation and cleanup via AWS CLI instead of manual Console clicks.
+- Explore Serverless services such as AWS Lambda and Amazon SQS to prepare for Workshop topic selection.

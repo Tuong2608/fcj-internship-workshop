@@ -1,64 +1,65 @@
 ---
 title: "Week 4 Worklog"
-date: 2026-10-30
+date: 2026-10-23
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-## Daily Worklog — Friday, 30 October 2026
+## Daily Worklog — Friday, 23 October 2026
 
-**Topic:** Learning and practicing Amazon RDS, Amazon Lightsail, Amazon Lightsail Containers, and EC2 Auto Scaling.
+**Topic:** Reviewing Amazon VPC and Amazon EC2; learning IAM Roles for EC2 and AWS Cloud9.
 
 ### Activities
 
-- Attended the internship office and studied four core tutorials in the First Cloud Journey learning path covering managed databases, simplified cloud compute/containers, and application scaling:
-  - **Amazon RDS:** Studied relational database management on AWS; practiced preparing VPC subnets, DB Subnet Groups, and Security Groups, launching an Amazon RDS database instance, connecting a web application running on EC2 to RDS, and configuring automated backups and manual snapshots.
-  - **Amazon Lightsail:** Explored deploying virtual private servers and managed databases using Lightsail OS and Application Blueprints (WordPress, PrestaShop, and Akaunting); practiced configuring Static IPs, firewall rules, manual/automatic snapshots, instance vertical scaling, and monitoring alarms.
-  - **Amazon Lightsail Containers:** Studied simplified container orchestration with Lightsail Container Service; learned how to select container capacity (power and scale), deploy Docker container images, and publish applications via built-in HTTPS endpoints.
-  - **EC2 Auto Scaling:** Studied high-availability and fault-tolerant web architectures combining VPC, RDS, Custom AMIs, Launch Templates, Application Load Balancers (ALB) with Target Groups, and EC2 Auto Scaling Groups (ASG); explored manual scaling, scheduled scaling, dynamic scaling with CloudWatch metrics, and predictive scaling.
+- Attended the internship office to review and consolidate previously studied networking and compute modules, while continuing with the next two tutorials in the First Cloud Journey learning path:
+  - **Amazon VPC (Review & Deep Dive):** Reviewed VPC design across public and private subnets, route tables, Internet Gateways, and NAT Gateways; explored VPC Security Groups, Network ACLs, VPC Resource Map, Reachability Analyzer, Systems Manager Session Manager, VPC Flow Logs, and Site-to-Site VPN concepts.
+  - **Amazon EC2 (Review & Practice):** Reviewed launching and connecting to Windows Server and Amazon Linux 2023 instances (via RDP and SSH), deploying web stacks (LAMP, XAMPP, Node.js), managing EBS snapshots and Custom AMIs, recovering instance access, and applying IAM policies for EC2 cost and usage governance.
+  - **IAM Roles for EC2:** Studied instance profiling and how to grant applications running on EC2 secure access to AWS services (such as Amazon S3) using temporary credentials via IAM Roles instead of hard-coding IAM User access keys.
+  - **AWS Cloud9:** Explored the browser-based Cloud IDE, setting up a Cloud9 development environment on EC2, using the integrated terminal, and running AWS CLI commands directly from the IDE.
 
 ### Results and lessons learned
 
-- Understood how to decouple the database tier from the compute tier using Amazon RDS and secure communication between EC2 and RDS via dedicated Security Groups and DB Subnet Groups.
-- Recognized when to choose Amazon Lightsail and Lightsail Containers for rapid, predictable-cost deployments of web applications and containerized workloads versus full VPC/EC2/ECS setups.
-- Grasped how Elastic Load Balancing (ALB) and EC2 Auto Scaling work together across multiple Availability Zones to maintain application availability and automatically adjust capacity to workload demand.
+- Strengthened understanding of VPC network isolation, routing between public and private subnets, and troubleshooting connectivity.
+- Consolidated practical skills in configuring EC2 instances, creating backups with EBS snapshots and AMIs, and enforcing fine-grained IAM restrictions.
+- Understood why attaching an IAM Role (Instance Profile) to EC2 is a critical security best practice compared to embedding long-term access keys in application code.
+- Gained familiarity with AWS Cloud9 as a convenient cloud-based development and CLI management environment.
 
 ### References
 
-1. [Database Essentials with Amazon Relational Database Service (RDS)](https://000005.awsfcaj.com/)
-2. [Simplified Computing with Amazon Lightsail](https://000045.awsfcaj.com/)
-3. [Container Deployment with Amazon Lightsail Containers](https://000046.awsfcaj.com/)
-4. [Scaling Applications with EC2 Auto Scaling](https://000006.awsfcaj.com/)
+1. [Networking Essentials with Amazon Virtual Private Cloud (VPC)](https://000003.awsfcaj.com/)
+2. [Compute Essentials with Amazon Elastic Compute Cloud (EC2)](https://000004.awsfcaj.com/)
+3. [Instance Profiling with IAM Roles for EC2](https://000048.awsfcaj.com/)
+4. [Cloud Development with AWS Cloud9](https://000049.awsfcaj.com/)
 
 ---
 
-## Weekly Worklog — 26–30 October 2026
+## Weekly Worklog — 19–23 October 2026
 
 ### Weekly objectives
 
-- Learn how to provision, secure, and back up managed relational databases with Amazon RDS.
-- Explore simplified compute and container deployment options using Amazon Lightsail and Lightsail Containers.
-- Understand how to design and deploy scalable, highly available web applications using Elastic Load Balancing and Amazon EC2 Auto Scaling.
+- Review and deepen practical knowledge of Amazon VPC and Amazon EC2 architectures.
+- Learn how to securely grant AWS service permissions to EC2 instances using IAM Roles.
+- Get familiar with cloud-based development workflows using AWS Cloud9.
 
 ### Activities completed
 
 | Date | Activity | Reference |
 |---|---|---|
-| 30 October 2026 | Studied and practiced deploying an Amazon RDS instance, configuring DB Subnet Groups and Security Groups, connecting an EC2 app, and managing backups. | [Amazon RDS](https://000005.awsfcaj.com/) |
-| 30 October 2026 | Worked through the Amazon Lightsail workshop to deploy application blueprints, attach Static IPs, create snapshots, scale instances, and configure alarms. | [Amazon Lightsail](https://000045.awsfcaj.com/) |
-| 30 October 2026 | Learned how to deploy and manage containerized web applications with public endpoints using Amazon Lightsail Containers. | [Lightsail Containers](https://000046.awsfcaj.com/) |
-| 30 October 2026 | Studied and practiced building a scalable web tier using Launch Templates, Application Load Balancers, and EC2 Auto Scaling policies. | [EC2 Auto Scaling](https://000006.awsfcaj.com/) |
+| 23 October 2026 | Reviewed and practiced Amazon VPC networking components, NAT Gateway, security controls, and connectivity tools at the office. | [Amazon VPC](https://000003.awsfcaj.com/) |
+| 23 October 2026 | Reviewed Amazon EC2 instance deployment (Linux/Windows), EBS snapshots, Custom AMIs, and IAM cost governance policies. | [Amazon EC2](https://000004.awsfcaj.com/) |
+| 23 October 2026 | Studied and practiced granting applications on EC2 access to AWS services via IAM Roles (Instance Profiles). | [IAM Roles for EC2](https://000048.awsfcaj.com/) |
+| 23 October 2026 | Explored creating and using a browser-based development environment with AWS Cloud9 and integrated AWS CLI. | [AWS Cloud9](https://000049.awsfcaj.com/) |
 
 ### Weekly results
 
-- Successfully expanded knowledge from single-instance compute to multi-tier architectures combining EC2, ALB, and Amazon RDS.
-- Gained practical familiarity with Amazon Lightsail for both blueprint-based virtual servers and containerized workloads.
-- Understood the differences and use cases among manual, scheduled, dynamic (CloudWatch-driven), and predictive scaling strategies in EC2 Auto Scaling.
-- Practiced systematic cleanup of multi-component environments (Auto Scaling Groups, Load Balancers, Target Groups, RDS instances, and Lightsail services) to control cloud spend.
+- Consolidated foundational knowledge of VPC networking and EC2 compute operations through review and hands-on practice at the office.
+- Mastered the security best practice of using IAM Roles for EC2 to eliminate hard-coded credentials when interacting with services like Amazon S3.
+- Learned how to provision and utilize AWS Cloud9 for writing code and executing AWS CLI commands in the cloud.
+- Prepared a solid networking, compute, and security foundation for upcoming database, container, and auto-scaling modules.
 
 ### Areas for further study
 
-- Review Multi-AZ deployment options and read replicas in Amazon RDS for higher database availability and read performance.
-- Practice fine-tuning CloudWatch alarms and dynamic scaling policies to avoid rapid scale-in/scale-out thrashing (cooldown periods).
-- Compare Lightsail Containers with Amazon ECS and AWS Fargate for more complex container orchestration requirements.
+- Practice troubleshooting network paths between private subnets and AWS services using VPC Reachability Analyzer and Session Manager.
+- Continue applying least-privilege IAM Role policies when integrating EC2 with other AWS services.
+- Ensure all lab resources (NAT Gateways, Elastic IPs, EC2 instances, Cloud9 environments) are cleaned up after practice to prevent unintended charges.
