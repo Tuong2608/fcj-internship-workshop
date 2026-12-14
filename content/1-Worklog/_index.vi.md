@@ -1,6 +1,6 @@
 ---
 title: "Nhật ký công việc"
-date: 2026-11-27
+date: 2026-12-14
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -26,8 +26,8 @@ Trang này tổng hợp nhật ký công việc (Worklog) của tôi trong suố
 
 **Tuần 9 (23–27/11/2026):** [Rà soát quy định nộp bài FCAJ mới, chốt đề tài phát hiện cháy rừng trên ảnh vệ tinh 12 kênh quang phổ và thiết kế kiến trúc sơ bộ](1.9-week9/)
 
-**Tuần 10 (30/11–04/12/2026):** [Chưa đến hạn — Dự kiến đi văn phòng, tham gia event và dựng pipeline AWS](1.10-week10/)
+**Tuần 10 (30/11–05/12/2026):** [Học Route 53, ElastiCache, Lambda, S3 Security, SQS/SNS, Docker/ECS, triển khai Hugo lên GitHub Pages, phác thảo Workshop và tham dự Event 1 (Buổi 7–9)](1.10-week10/)
 
-**Tuần 11 (07–11/12/2026):** [Chưa đến hạn — Dự kiến hoàn thiện chỉ tiêu văn phòng, event, blog và demo sản phẩm](1.11-week11/)
+**Tuần 11 (07–13/12/2026):** [Tự học CloudFormation, Cost Management, Monitoring/X-Ray, Event-Driven, AWS SAM, SageMaker, thử nghiệm pipeline Workshop và tham dự Event Cloud Mastery (FCAJ x FPT)](1.11-week11/)
 
-**Tuần 12 (14–20/12/2026):** [Chưa đến hạn — Dự kiến hoàn thiện Workshop song ngữ và nộp bài hạn chót 20/12](1.12-week12/)
+**Tuần 12 (14–20/12/2026):** [Hoàn tất Buổi 10 tại văn phòng với các bài Security Hub/KMS/Secrets Manager/CI/CD/Athena, rà soát Workshop và hoàn thiện hồ sơ nộp hạn 20/12](1.12-week12/)

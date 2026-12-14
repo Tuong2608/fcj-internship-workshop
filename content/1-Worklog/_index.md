@@ -1,6 +1,6 @@
 ---
 title: "Worklog"
-date: 2026-11-27
+date: 2026-12-14
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -26,8 +26,8 @@ This page summarizes my weekly worklog throughout the First Cloud AI Journey (FC
 
 **Week 9 (23–27/11/2026):** [Reviewing updated FCAJ submission rules, scoping the 12-band satellite wildfire detection project, and drafting preliminary architecture](1.9-week9/)
 
-**Week 10 (30/11–04/12/2026):** [Upcoming — Office sessions, events, and initial AWS pipeline implementation](1.10-week10/)
+**Week 10 (30/11–05/12/2026):** [Studying Route 53, ElastiCache, Lambda, S3 Security, SQS/SNS, Docker/ECS, deploying Hugo to GitHub Pages, drafting Workshop architecture, and attending Event 1 (Sessions 7–9)](1.10-week10/)
 
-**Week 11 (07–11/12/2026):** [Upcoming — Completing office attendance, events, blog posts, and live demo](1.11-week11/)
+**Week 11 (07–13/12/2026):** [Self-studying CloudFormation, Cost Management, Monitoring/X-Ray, Event-Driven, AWS SAM, SageMaker, testing the Workshop pipeline, and attending Cloud Mastery (FCAJ x FPT)](1.11-week11/)
 
-**Week 12 (14–20/12/2026):** [Upcoming — Finalizing bilingual Workshop documentation and submitting by 20 December](1.12-week12/)
+**Week 12 (14–20/12/2026):** [Completing Session 10 at Bitexco with Security Hub/KMS/Secrets Manager/CI/CD/Athena, auditing the Workshop, and finalizing submission by 20 December](1.12-week12/)

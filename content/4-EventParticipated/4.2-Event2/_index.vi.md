@@ -1,125 +1,72 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-12-12
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Bài thu hoạch: Cloud Mastery x FCAJ: CloudOps
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+### Thông tin chung
 
-### Mục Đích Của Sự Kiện
+- **Tên sự kiện:** Cloud Mastery x FCAJ (Chủ đề: CloudOps thực chiến, phối hợp giữa Đại học FPT và First Cloud AI Journey)
+- **Thời gian:** Sáng Thứ Bảy, ngày 12/12/2026
+- **Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, số 02 Hải Triều, Quận 1, TP. Hồ Chí Minh
+- **Vai trò tham gia:** Người tham dự (Attendee)
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+### Mục đích của sự kiện
 
-### Danh Sách Diễn Giả
+- Chia sẻ quy trình vận hành hệ thống Cloud (CloudOps) thực tế tại các doanh nghiệp quy mô lớn.
+- Trang bị tư duy bảo mật sớm trong quy trình phát triển (Shift-Left Security) và các chiến lược phát hành phần mềm không gián đoạn.
+- Hướng dẫn tự động hóa vận hành, thử nghiệm chịu lỗi chủ động (Chaos Engineering) và thiết kế mạng đa tài khoản trên AWS.
+- Phân tích các tình huống lỗi thực tế khi một Availability Zone gặp sự cố và cách giữ hệ thống ổn định.
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+### MC và Diễn giả
 
-### Nội Dung Nổi Bật
+- **MC:** Xuân An
+- **Duy Khánh** (NAB): *From Secure Code to Safe Release*
+- **Phúc Khang** (FCAJ Member): *Build, Heal, Break: The Journey Toward Autonomous Cloud Operations on AWS*
+- **Lê Lực** (LPC Co., Ltd) & **Duy Khiêm** (Styl Solutions): *VPC Peering & Transit Gateway: Connecting the Sky*
+- **Đỗ Hoàng Hiếu** (LPC Co., Ltd): *Collapse or Survive: Khi một Availability Zone (AZ) sập*
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+### Nội dung nổi bật từ 4 phiên chia sẻ
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+#### 1. From Secure Code to Safe Release (Duy Khánh, NAB)
+- Giới thiệu bức tranh vận hành CloudOps tại doanh nghiệp quy mô lớn, nhấn mạnh **Shift-Left Security**: tích hợp công cụ quét lỗ hổng bảo mật như **Snyk** ngay từ giai đoạn lập trình và CI thay vì đợi đến lúc sắp triển khai mới kiểm tra.
+- Trình bày các chiến lược đưa tính năng mới ra production mà không gây downtime gồm **Rolling**, **Blue/Green**, **Canary** kết hợp **Feature Flag** để kiểm soát rủi ro và rollback nhanh khi có sự cố.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### 2. Build, Heal, Break: The Journey Toward Autonomous Cloud Operations on AWS (Phúc Khang, FCAJ Member)
+- Phân tích tình trạng quá tải khi đội CloudOps phải xử lý lặp đi lặp lại các yêu cầu thủ công.
+- Đề xuất vòng đời tự động hóa gồm 3 bước:
+  - **Build:** dựng nền tảng tự phục vụ với **Backstage** và tự động tạo môi trường tạm theo từng Pull Request.
+  - **Break:** chủ động kiểm thử khả năng chịu lỗi có kiểm soát (Chaos Engineering) bằng **AWS Fault Injection Service (AWS FIS)**.
+  - **Heal:** xây dựng vòng lặp tự phát hiện và tự phục hồi sự cố, tiến tới **Agentic Ops**.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+#### 3. VPC Peering & Transit Gateway: Connecting the Sky (Lê Lực, LPC & Duy Khiêm, Styl Solutions)
+- Đặt bài toán thực tế từ môi trường ngân hàng với yêu cầu tách biệt chặt chẽ giữa nhiều AWS Account.
+- So sánh cụ thể trường hợp nên nối trực tiếp bằng **VPC Peering** (ít VPC, chi phí thấp, cấu hình đơn giản) và khi nào cần chuyển sang trạm trung chuyển **AWS Transit Gateway** (mạng lưới lớn nhiều VPC/tài khoản).
+- Kết hợp **Inspection VPC** kiểm soát lưu lượng tập trung và kết nối **Hybrid Cloud** qua VPN hoặc AWS Direct Connect để cân bằng giữa bảo mật và chi phí vận hành.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### 4. Collapse or Survive: Khi một Availability Zone (AZ) sập (Đỗ Hoàng Hiếu, LPC Co., Ltd)
+- Chỉ ra những tình huống khiến hệ thống được thiết kế Multi-AZ trên giấy nhưng vẫn sập ngoài thực tế, đặc biệt là các **"lỗi xám" (Gray Failure)** khi dịch vụ chưa chết hẳn mà chập chờn hoặc nghẽn cục bộ.
+- Giải thích mối liên hệ giữa các chỉ số **RTO**, **RPO**, **SLO**, nguyên tắc dự phòng tĩnh **Static Stability** (hệ thống vẫn trụ vững mà không cần gọi control plane để scale thêm tài nguyên ngay lúc AZ đang lỗi) và cách điều hướng lưu lượng thoát khỏi AZ gặp sự cố bằng **AWS ARC Zonal Shift**.
 
-#### Domain-Driven Design (DDD)
+#### Hoạt động tương tác cuối buổi: Đại chiến "Đồng lòng diệt Boss"
+- Cuối chương trình, gần 200 sinh viên cùng tham gia trò chơi trả lời câu hỏi kiến thức trên nền tảng do chính đội ngũ FCAJ phát triển. Các câu hỏi xoay quanh bài học vừa nghe giúp kiểm tra lại độ hiểu bài ngay tại hội trường trong không khí rất sôi nổi.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+### Bài học rút ra & Áp dụng vào Workshop nhóm
 
-#### Event-Driven Architecture
+- **Bảo mật từ lúc viết code (Shift-Left):** Rà soát chặt mã nguồn repo XLAS và hạ tầng Workshop nhóm để không lọt Access Key, Secret Key hoặc mật khẩu vào GitHub; áp dụng IAM Role theo quyền tối thiểu thay cho user key tĩnh.
+- **Tư duy chịu lỗi và độ tin cậy (Reliability):** Khi thiết kế pipeline phát hiện cháy rừng trên ảnh vệ tinh 12 kênh quang phổ, việc tách tầng xử lý bất đồng bộ qua **Amazon SQS kèm Dead-Letter Queue (DLQ)** và thiết lập **CloudWatch Alarms** giúp hệ thống không bị mất yêu cầu khi hàm xử lý quá tải hoặc gặp lỗi ảnh đầu vào.
+- **Cân nhắc bài toán mạng và chi phí:** Hiểu rõ khi nào hệ thống cần VPC phức tạp (như Transit Gateway ở doanh nghiệp lớn) và khi nào nên giữ kiến trúc tinh gọn để tránh lãng phí chi phí hạ tầng không cần thiết cho bài toán Serverless của nhóm.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+### Cảm nhận cá nhân sau sự kiện
 
-#### Compute Evolution
+Buổi **Cloud Mastery x FCAJ: CloudOps** sáng 12/12 giúp mình hình dung rõ khoảng cách giữa việc làm một bài lab AWS chạy được trên tài khoản cá nhân với việc vận hành hệ thống thật trong doanh nghiệp. Trước đây khi làm đồ án hay thực hành lab, mình thường chỉ quan tâm hệ thống có chạy ra kết quả đúng hay không, ít khi nghĩ tới kịch bản một AZ bị lỗi chập chờn hay quy trình kiểm soát bảo mật tự động ngay từ Pull Request.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+Phần chia sẻ về Gray Failure, Static Stability và cách dùng AWS FIS để chủ động kiểm thử lỗi làm mình thấy rất thực tế, đặc biệt khi đối chiếu với trụ cột Reliability và Operational Excellence trong barem chấm Workshop. Ngoài phần kiến thức từ 4 diễn giả, trò chơi diệt Boss cùng gần 200 bạn sinh viên ở cuối buổi cũng giúp không khí hội trường rất hào hứng và nhớ bài lâu hơn.
 
-#### Amazon Q Developer
+### Hình ảnh tham gia sự kiện
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
-
-### Những Gì Học Được
-
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
-
-### Ứng Dụng Vào Công Việc
-
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
-
-### Trải nghiệm trong event
-
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
-
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
-
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+![Ảnh check-in tại Cloud Mastery x FCAJ: CloudOps (12/12/2026)](/images/4-EventParticipated/event2-checkin.jpg)

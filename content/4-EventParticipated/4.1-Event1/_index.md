@@ -1,126 +1,55 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-12-05
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Summary Report: AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+### Event Information
+
+- **Event Name:** AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City (featuring the **Build Time** hands-on challenge)
+- **Date & Time:** 09:00 – 12:00, Saturday, 05 December 2026
+  - `09:45`: Challenge reveal and quick Q&A
+  - `09:55 – 11:25`: Hands-on build window (90 minutes)
+  - `11:30`: Submission form deadline
+  - `11:40`: Results announcement and awards
+- **Location:** 26th Floor, Bitexco Financial Tower, 02 Hai Trieu Street, District 1, Ho Chi Minh City
+- **Role:** Attendee and individual Build Time participant
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Share key announcements and AI-SDLC trends from AWS re:Invent 2026.
+- Provide a 90-minute hands-on challenge where students build a full-stack web application using **Kiro** and the **AgentWorks** workflow.
+- Connect the HCMC AWS Study Group and Student Builder Group communities while practicing disciplined Git workflows under tight time constraints.
 
-### Speakers
+### Key Highlights & Activities
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+#### 1. AWS re:Invent 2026 & AI-SDLC Highlights
+- Explored how AWS is embedding structured AI-assisted workflows into every stage of the software development lifecycle, moving from ad-hoc prompting toward spec-driven planning, implementation, testing, and documentation.
 
-### Key Highlights
+#### 2. Build Time Hands-On Challenge (90 Minutes, 1 Laptop, 1 Full-Stack Web Shop)
+- **Challenge Brief:** Build a full-stack e-commerce web shop for **Take Ownership** (a store selling refurbished laptops, smartphones, and tablets), starting from the `kenzy-tran/take-ownership-challenge` repository.
+- **Pre-event Environment Setup:** Prepared Git, Node.js (`>= 22.12`), `uv`, Google Chrome, an active GitHub account, and **Kiro** with verified credits ahead of the session.
+- **Competition Rules & Execution:**
+  - Built code using **Kiro** with the **AgentWorks** workflow.
+  - Maintained proper version-control pacing (at least 5 commits inside the `09:55–11:25` window spread across at least 45 minutes).
+  - Authored `SUBMISSION.md`, pushed all work to a public GitHub repository before `11:25`, and submitted the entry form by `11:30`.
 
-#### Identifying the drawbacks of legacy application architecture
+### Key Takeaways & Application to Work
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+- **Structured AI-SDLC Workflow:** Using Kiro with AgentWorks emphasized starting from clear specifications and task breakdowns before code generation, reducing rework during a short 90-minute sprint.
+- **Environment Readiness & Git Discipline:** Verifying runtime versions (Node.js, `uv`), GitHub push access, and incremental feature commits beforehand directly translates to smoother delivery for our team's 12-band wildfire detection AWS Workshop.
+- **Documenting While Building:** Updating `SUBMISSION.md` alongside coding prevents last-minute documentation bottlenecks before submission deadlines.
 
-#### Transitioning to modern application architecture – Microservices
+### Personal Reflection
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+Saturday morning on 05 December was my first time joining a 90-minute **Build Time** sprint at Bitexco Floor 26. Working from the prompt reveal at `09:45` through the final commit deadline at `11:25` on my own laptop made the session intense but very practical.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+My biggest takeaway was seeing how much pre-event preparation and disciplined incremental commits matter when racing the clock. That habit of structuring requirements first and writing documentation alongside implementation carried directly into how our team organized the final AWS Workshop report.
 
-#### Domain-Driven Design (DDD)
+### Event Photos
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
-
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
-
-### Key Takeaways
-
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+![Check-in photo at AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City (05 December 2026)](/images/4-EventParticipated/event1-checkin.jpg)
