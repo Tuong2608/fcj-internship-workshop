@@ -1,6 +1,6 @@
 ---
 title: "Worklog"
-date: 2026-12-14
+date: 2026-12-19
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -30,4 +30,4 @@ This page summarizes my weekly worklog throughout the First Cloud AI Journey (FC
 
 **Week 11 (07–13/12/2026):** [Self-studying CloudFormation, Cost Management, Monitoring/X-Ray, Event-Driven, AWS SAM, SageMaker, testing the Workshop pipeline, and attending Cloud Mastery (FCAJ x FPT)](1.11-week11/)
 
-**Week 12 (14–20/12/2026):** [Completing Session 10 at Bitexco with Security Hub/KMS/Secrets Manager/CI/CD/Athena, auditing the Workshop, and finalizing submission by 20 December](1.12-week12/)
+**Week 12 (14-20/12/2026):** [Completing Session 10 at Bitexco, capturing 44 AWS Console screenshots, publishing Blogs 2 & 3, attending Event 3 (The Software Factory), and finalizing the bilingual report site](1.12-week12/)

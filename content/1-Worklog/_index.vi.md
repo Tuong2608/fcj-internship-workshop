@@ -1,6 +1,6 @@
 ---
 title: "Nhật ký công việc"
-date: 2026-12-14
+date: 2026-12-19
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
@@ -30,4 +30,4 @@ Trang này tổng hợp nhật ký công việc (Worklog) của tôi trong suố
 
 **Tuần 11 (07–13/12/2026):** [Tự học CloudFormation, Cost Management, Monitoring/X-Ray, Event-Driven, AWS SAM, SageMaker, thử nghiệm pipeline Workshop và tham dự Event Cloud Mastery (FCAJ x FPT)](1.11-week11/)
 
-**Tuần 12 (14–20/12/2026):** [Hoàn tất Buổi 10 tại văn phòng với các bài Security Hub/KMS/Secrets Manager/CI/CD/Athena, rà soát Workshop và hoàn thiện hồ sơ nộp hạn 20/12](1.12-week12/)
+**Tuần 12 (14-20/12/2026):** [Hoàn tất Buổi 10 tại văn phòng, chụp 44 ảnh AWS Console, đăng Blog 2 & 3, tham dự Event 3 (The Software Factory) và hoàn thiện website báo cáo song ngữ](1.12-week12/)

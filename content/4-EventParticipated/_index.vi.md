@@ -1,16 +1,16 @@
 ---
 title: "Các events đã tham gia"
-date: 2026-12-14
+date: 2026-12-19
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi tham gia các sự kiện chuyên môn và cộng đồng để cập nhật kiến thức thực tế từ các diễn giả doanh nghiệp, mở rộng góc nhìn về kiến trúc Cloud và tích lũy kinh nghiệm cho đồ án Workshop.
+Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi đã hoàn thành đủ **3/3 sự kiện** chuyên môn và cộng đồng để cập nhật kiến thức thực tế từ các diễn giả doanh nghiệp, mở rộng góc nhìn về kiến trúc Cloud và tích lũy kinh nghiệm cho đồ án Workshop.
 
-### [Event 1 — AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.1-Event1/)
+### [Event 1: AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City](4.1-Event1/)
 
-&emsp;**Tên sự kiện:** AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City (Build Time)
+&emsp;**Tên sự kiện:** AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City (Build Time)
 
 &emsp;**Thời gian:** 09:00, Thứ Bảy ngày 05/12/2026
 
@@ -20,7 +20,7 @@ Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi tham gi
 
 ---
 
-### [Event 2 — Cloud Mastery x FCAJ: CloudOps](4.2-Event2/)
+### [Event 2: Cloud Mastery x FCAJ: CloudOps](4.2-Event2/)
 
 &emsp;**Tên sự kiện:** Cloud Mastery x FCAJ: CloudOps (Đại học FPT x FCAJ)
 
@@ -32,6 +32,12 @@ Trong quá trình thực tập tại First Cloud AI Journey (FCAJ), tôi tham gi
 
 ---
 
-### Event 3 (Dự kiến 19/12/2026)
+### [Event 3: The Software Factory: What It Means for the Next Generation](4.3-Event3/)
 
-&emsp;**Thời gian dự kiến:** Thứ Bảy, ngày 19/12/2026 *(Sẽ cập nhật bài thu hoạch và ảnh check-in sau khi tham dự)*
+&emsp;**Tên sự kiện:** The Software Factory: What It Means for the Next Generation
+
+&emsp;**Thời gian:** 09:00 - 12:00, Thứ Bảy ngày 19/12/2026
+
+&emsp;**Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, số 02 Hải Triều, Quận 1, TP. Hồ Chí Minh
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự

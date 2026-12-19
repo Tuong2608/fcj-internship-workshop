@@ -1,6 +1,6 @@
 ---
 title: "Week 12 Worklog"
-date: 2026-12-14
+date: 2026-12-19
 weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
@@ -50,16 +50,15 @@ pre: " <b> 1.12. </b> "
 | Date | Activity | Status / Reference |
 |---|---|---|
 | 14 December 2026 | **Session 10 (Office):** Studied Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD for Serverless (`000084`), and Athena (`000106`); audited IAM security, CloudWatch, and Cost sections with Trần Quang Toản. | Completed — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
-| 15–18 December 2026 | Finalize bilingual VI/EN content for `2-Proposal`, `3-BlogsPosted`, `4-EventParticipated`, `5-Workshop` (with Demo & Clean-up), `6-Self-evaluation`, `7-Feedback`, plus the image-free summary `.md` and `.xml` diagram. | In progress |
-| 19 December 2026 | **Event 3 (Saturday):** Attend the 3rd event, capture a clear-face check-in photo to complete 3/3 events, and add the entry to `4-EventParticipated`. | Scheduled |
-| 20 December 2026 | Verify all live GitHub Pages links, clean up unused AWS resources, and submit on FCAJ Portal and FCAJ Submission. | Scheduled (Deadline) |
+| 15-18 December 2026 | Captured and redacted 44 AWS Console screenshots (hiding Account ID, emails, ARNs), ran the live Hoàng Liên scene test (`VN_HoangLien_SaPa_20240306_S2L2A.tif`), and published Blogs 2 and 3 on AWS Study Group. | Completed |
+| 19 December 2026 | **Event 3 (Saturday):** Attended *The Software Factory: What It Means for the Next Generation* at Bitexco Floor 26 (Sessions 01 to 04) with clear-face check-in photo to reach 3/3 events; integrated the shared group sections (`2-Proposal`, `3-BlogsPosted`, `5-Workshop`), added `4.3-Event3`, and verified the live bilingual Hugo site. | Completed |
+| 20 December 2026 | Submit the individual report URL on FCAJ Portal and submit `summary.md` + `wildfire-aws-architecture.xml` on FCAJ Submission before the deadline. | Ready to submit (Deadline) |
 
-### Weekly results (as of 14 December 2026)
+### Weekly results (as of 19 December 2026)
 
-- Completed 10/10 Bitexco office sessions and finished covering the First Cloud Journey study roadmap.
-- Completed technical cross-checks on security, observability, and architecture alignment prior to final submission packaging.
+- Completed **10/10 Bitexco office sessions**, **3/3 events with clear-face check-in photos**, and **3/3 published blogs** on AWS Study Group.
+- Finished the full bilingual VI/EN Hugo report site (Proposal, Blogs, Events, 7-part Workshop with screenshots, cost estimate PDF, Self-Evaluation, and Feedback) and verified it live on GitHub Pages.
 
-### Remaining items before 20 December 2026
+### Final step on 20 December 2026
 
-- Attend Event 3 on Saturday 19 December 2026 and attach valid check-in photo proof.
-- Run a final bilingual QA check across all sections, ensuring Cost and Demo requirements are complete before submitting.
+- Submit the personal report URL on FCAJ Portal (`Workshop Submission`, leave PDF empty) and upload `summary.md` + `wildfire-aws-architecture.xml` on FCAJ Submission.

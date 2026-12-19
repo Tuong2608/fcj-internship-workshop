@@ -1,6 +1,6 @@
 ---
 title: "Worklog Tuần 12"
-date: 2026-12-14
+date: 2026-12-19
 weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
@@ -50,16 +50,15 @@ pre: " <b> 1.12. </b> "
 | Ngày | Nội dung | Trạng thái / Tài liệu |
 |---|---|---|
 | 14/12/2026 | **Buổi 10 (Văn phòng):** Học các bài còn lại về Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD Serverless (`000084`), Athena (`000106`); rà soát bảo mật, CloudWatch và Cost Workshop cùng Trần Quang Toản. | Đã hoàn thành — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
-| 15–18/12/2026 | Viết hoàn chỉnh song ngữ Việt/Anh cho `2-Proposal`, `3-BlogsPosted`, `4-EventParticipated`, `5-Workshop` (kèm Demo & Clean-up), `6-Self-evaluation`, `7-Feedback`, cùng file summary `.md` (không ảnh) và sơ đồ `.xml`. | Đang triển khai |
-| 19/12/2026 | **Event 3 (Thứ Bảy):** Tham dự buổi sự kiện thứ 3, chụp ảnh check-in rõ mặt để hoàn tất 3/3 Event và cập nhật vào `4-EventParticipated`. | Dự kiến theo lịch |
-| 20/12/2026 | Kiểm tra toàn bộ link live trên GitHub Pages, dọn dẹp tài nguyên phát sinh phí không cần thiết và nộp bài trên FCAJ Portal + FCAJ Submission. | Dự kiến hạn chót 20/12 |
+| 15-18/12/2026 | Chụp và kiểm duyệt 44 ảnh AWS Console (che kín Account ID, email, ARN), chạy thử cảnh Hoàng Liên (`VN_HoangLien_SaPa_20240306_S2L2A.tif`), hoàn thiện và đăng Blog 2 và Blog 3 lên AWS Study Group. | Đã hoàn thành |
+| 19/12/2026 | **Event 3 (Thứ Bảy):** Tham dự *The Software Factory: What It Means for the Next Generation* tại tầng 26 Bitexco (Sessions 01 đến 04), chụp ảnh check-in rõ mặt để chốt đủ 3/3 Event; ghép hoàn chỉnh phần chung nhóm (`2-Proposal`, `3-BlogsPosted`, `5-Workshop`), cập nhật `4.3-Event3` và kiểm tra toàn bộ site Hugo song ngữ trên GitHub Pages. | Đã hoàn thành |
+| 20/12/2026 | Nộp link báo cáo cá nhân trên FCAJ Portal và đại diện nhóm nộp `summary.md` + `wildfire-aws-architecture.xml` trên FCAJ Submission trước hạn chót. | Sẵn sàng nộp (hạn 20/12) |
 
-### Kết quả đạt được (tính đến 14/12/2026)
+### Kết quả đạt được (tính đến 19/12/2026)
 
-- Đã hoàn tất 10/10 buổi lên văn phòng và hoàn thành hệ thống bài ôn tập trong lộ trình First Cloud Journey.
-- Đã hoàn tất bước kiểm tra chéo kiến trúc, bảo mật và giám sát trước khi đóng gói tài liệu nộp cuối kỳ.
+- Đã hoàn tất đủ **10/10 buổi làm việc tại văn phòng**, **3/3 Event có ảnh check-in rõ mặt**, và **3/3 bài Blog** đã đăng trên AWS Study Group.
+- Website báo cáo song ngữ Việt/Anh (Proposal, Blogs, Events, 7 phần Workshop kèm ảnh, dự toán chi phí PDF, Self-Evaluation và Feedback) đã hoàn chỉnh và kiểm tra live trên GitHub Pages.
 
-### Nội dung cần hoàn tất trước hạn 20/12/2026
+### Nội dung cuối cùng ngày 20/12/2026
 
-- Tham dự Event 3 vào thứ Bảy 19/12/2026 và bổ sung ảnh check-in vào báo cáo.
-- Rà soát đủ hai ngôn ngữ Việt/Anh trên toàn bộ site, kiểm tra mục Cost và Demo không bị thiếu trước khi bấm nộp.
+- Nộp link cá nhân trên FCAJ Portal (`Workshop Submission`, bỏ trống ô PDF) và nộp bộ `summary.md` + `wildfire-aws-architecture.xml` trên FCAJ Submission.
