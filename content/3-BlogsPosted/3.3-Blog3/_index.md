@@ -12,7 +12,9 @@ pre: " <b> 3.3. </b> "
 >
 > **Public Estimate:** [AWS Pricing Calculator ($3.20/month)](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · **Source Code:** [toane54111/Wirefire_Detect](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
-![Serverless Scale-to-Zero Cost Guardrails and FinOps Architecture on AWS](/images/3-BlogsPosted/blog3_cost_optimization_architecture.png)
+![Sentinel-2 processing, dead-letter queue alerts and monthly AWS cost estimate](/images/3-BlogsPosted/blog3_cost_optimization_architecture.png)
+
+*Figure 1. Of the estimated USD 3.20 per month, CloudWatch accounts for USD 1.47 (pink) and CloudFront for USD 1.26 (purple).*
 
 ---
 
@@ -29,16 +31,33 @@ At 100 scenes per month, CloudWatch (USD 1.47) and CloudFront (USD 1.26) account
 
 At the time of the AWS Budgets screenshot, the account showed USD 0.00 incurred and a USD 0.15 forecast for the month. The forecast reflected account usage during that period. The USD 3.20 estimate used the workload we entered in AWS Pricing Calculator.
 
+![AWS Budgets showing actual spending, the December forecast and the email alert threshold](/images/5-Workshop/5.6-Monitoring-Testing/02_budget_monthly.png)
+
+*Figure 2. The team set a monthly budget of USD 5 and an email alert for actual spending above USD 4 (80%).*
+
+Billing data can lag. Resources continue to run after AWS Budgets sends the alert.
+
 ---
 
-### 2. Three Cost & Operations Guardrail Pillars (Steps 1 → 6)
+### 2. Managing costs and monitoring failures
 
-#### Pillar 1 — Compute & Traffic Guardrails (Zero Idle Cost)
-* **Step (1) — Ingress Rate Limiting:** **HTTP API Gateway** enforces Stage Throttling (`10 req/s`, `burst=20`) to block abusive traffic before heavy workloads reach the queue.
-* **Step 2.** Set `MaximumConcurrency=2` on the SQS event source mapping to limit concurrent worker invocations. Adjusting the stride and ONNX Runtime settings shortened processing. We use configured memory and `Billed Duration` to estimate Lambda costs. The separate SQS setting `maxReceiveCount` controls how many times a message can be received before moving to the DLQ.
+#### Request rate and worker concurrency
+* **Ingress Rate Limiting:** **HTTP API Gateway** enforces Stage Throttling (`10 req/s`, `burst=20`) to block abusive traffic before heavy workloads reach the queue.
+* Set `MaximumConcurrency=2` on the SQS event source mapping to limit concurrent worker invocations. Adjusting the stride and ONNX Runtime settings shortened processing. We use configured memory and `Billed Duration` to estimate Lambda costs. The separate SQS setting `maxReceiveCount` controls how many times a message can be received before moving to the DLQ.
 
-#### Pillar 2 — Automated Storage Lifecycle & Retention (Zero Storage Bloat)
-Synchronized cleanup policies across all 4 storage layers prevent silent bill creep:
+#### Alerts for messages in the dead-letter queue
+
+In a test with a 3-band image instead of the required 12 bands, the worker detected the error in about 0.2 seconds. We recorded `InvalidImageCount` only on the first delivery (`receive_count == 1`). Once the receive count exceeds `maxReceiveCount`, SQS moves the message to `wildfire-inference-dlq`.
+
+The bottom row of Figure 1 shows CloudWatch monitoring messages waiting in the DLQ. Both `WildfireInferenceDLQNotEmpty` and `WildfireWorkerErrors` send email alerts through the SNS topic `wildfire-ops-alarm-topic`.
+
+![CloudWatch history for WildfireInferenceDLQNotEmpty](/images/5-Workshop/5.6-Monitoring-Testing/14_dlq_alarm_history.png)
+
+*Figure 3. At 07:51:18 UTC on December 14, 2026, the DLQ alarm changed from **OK** to **In alarm** and CloudWatch successfully notified SNS.*
+
+#### Data retention
+We set a retention policy for each service.
+
 * **Amazon S3 Lifecycle (`iam/s3-lifecycle-uploads.json`):** Automatically expires raw `uploads/` after **1 day** and processed `results/` after **7 days**.
 * **Amazon DynamoDB (On-Demand):** Enables **7-day TTL** for zero-cost background expiration of old job records.
 * **Amazon ECR Lifecycle:** Retains at most the **2 newest container images** (`583 MiB` each), pruning stale pushes automatically.
@@ -63,10 +82,9 @@ Synchronized cleanup policies across all 4 storage layers prevent silent bill cr
 }
 ```
 
-#### Pillar 3 — Fault Isolation (DLQ) & Real-Time Ops / Budget Monitoring
-* **Step (3) — Poison-Pill Isolation:** Corrupted or 3-band inputs fail validation in `0.20s`, emit `InvalidImageCount` (guarded by `receive_count == 1` against retry double-counting), and isolate into **Amazon SQS DLQ** (`wildfire-inference-dlq`) instead of burning Lambda retries forever.
-* **Steps (4) & (5) — Automated Ops Alerts:** **CloudWatch Alarms** (`WildfireInferenceDLQNotEmpty`, `WildfireWorkerErrors`) publish immediate alerts via **Amazon SNS** (`wildfire-ops-alarm-topic`) to the operations email inbox.
-* **Step 6.** AWS Budgets emails the team when actual spending exceeds 80% of the USD 5 monthly budget, a threshold of USD 4. Billing data can lag and resources continue to run after the alert.
+![Two enabled S3 Lifecycle rules on the data bucket](/images/5-Workshop/5.3-Storage-Queue-Database/03_s3_lifecycle.png)
+
+*Figure 4. The expiration periods are 1 day for `uploads/` and 7 days for `results/`. The original image may have expired by the time the team checks the DLQ.*
 
 ---
 

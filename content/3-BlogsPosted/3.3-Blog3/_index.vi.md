@@ -12,7 +12,9 @@ pre: " <b> 3.3. </b> "
 >
 > **Dự toán công khai:** [AWS Pricing Calculator ($3.20/tháng)](https://calculator.aws/#/estimate?id=798350f6bc642f24bd325775f038c4c5cab0f0be) · **Mã nguồn:** [toane54111/Wirefire_Detect](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
-![Kiến trúc Tối ưu Chi phí Serverless Scale-to-Zero và FinOps trên AWS](/images/3-BlogsPosted/blog3_cost_optimization_architecture.png)
+![Luồng xử lý ảnh Sentinel-2, cảnh báo hàng đợi lỗi và dự toán AWS theo tháng](/images/3-BlogsPosted/blog3_cost_optimization_architecture.png)
+
+*Hình 1. Trong dự toán 3,20 USD/tháng, phần màu hồng là CloudWatch (1,47 USD) và phần màu tím là CloudFront (1,26 USD).*
 
 ---
 
@@ -29,17 +31,34 @@ Với 100 ảnh mỗi tháng, CloudWatch (1,47 USD) và CloudFront (1,26 USD) ch
 
 Tại thời điểm chụp AWS Budgets, chi phí đã ghi nhận là 0,00 USD và dự báo cả tháng là 0,15 USD. Con số dự báo dựa trên mức dùng của tài khoản trong kỳ. Mức 3,20 USD ở trên là dự toán cho khối lượng công việc nhóm nhập vào Calculator.
 
+![AWS Budgets hiển thị chi phí thực tế, dự báo tháng 12 và ngưỡng gửi email](/images/5-Workshop/5.6-Monitoring-Testing/02_budget_monthly.png)
+
+*Hình 2. Nhóm đặt ngân sách 5 USD/tháng và nhận email khi chi phí thực tế vượt 4 USD (80%).*
+
+Dữ liệu chi phí có độ trễ. Các tài nguyên vẫn tiếp tục chạy sau khi AWS Budgets gửi cảnh báo.
+
 ---
 
-### 2. Ba trụ cột kiểm soát chi phí & vận hành trên sơ đồ (Bước 1 → 6)
+### 2. Kiểm soát chi phí và theo dõi lỗi
 
-#### Trụ cột 1 — Kiểm soát lưu lượng & Thời gian tính toán (Compute & Traffic Guardrails)
-* **Bước (1) — Chặn tràn request ngay tại cửa ngõ:** Bật **API Gateway Stage Throttling** (`10 req/s`, `burst=20`) và đẩy mọi tác vụ nặng sang hàng đợi bất đồng bộ.
-* **Bước 2.** Đặt `MaximumConcurrency=2` cho nguồn SQS để giới hạn số lần gọi worker đồng thời. Tăng bước trượt và tối ưu ONNX Runtime giúp rút ngắn thời gian xử lý. Khi tính chi phí Lambda, nhóm kiểm tra bộ nhớ cấu hình và `Billed Duration`. Thông số `maxReceiveCount` của SQS quy định số lần nhận một tin nhắn trước khi chuyển vào DLQ.
+#### Giới hạn lưu lượng và số lượt xử lý đồng thời
+* **Chặn tràn request ngay tại cửa ngõ:** Bật **API Gateway Stage Throttling** (`10 req/s`, `burst=20`) và đẩy mọi tác vụ nặng sang hàng đợi bất đồng bộ.
+* Đặt `MaximumConcurrency=2` cho nguồn SQS để giới hạn số lần gọi worker đồng thời. Tăng bước trượt và tối ưu ONNX Runtime giúp rút ngắn thời gian xử lý. Khi tính chi phí Lambda, nhóm kiểm tra bộ nhớ cấu hình và `Billed Duration`. Thông số `maxReceiveCount` của SQS quy định số lần nhận một tin nhắn trước khi chuyển vào DLQ.
 
-#### Trụ cột 2 — Tự động dọn dẹp vòng đời lưu trữ (Zero Storage Bloat)
-Áp dụng chính sách vòng đời đồng bộ trên toàn bộ 4 dịch vụ lưu trữ để dữ liệu tạm không bao giờ tích tụ âm thầm:
-* **Amazon S3 Lifecycle (`iam/s3-lifecycle-uploads.json`):** Xóa ảnh GeoTIFF thô trong `uploads/` sau **1 ngày** và ảnh kết quả `results/` sau **7 ngày**.
+#### Cảnh báo khi có tin nhắn trong hàng đợi lỗi
+
+Trong lần thử với ảnh 3 kênh thay vì 12 kênh, worker phát hiện lỗi sau khoảng 0,2 giây. Nhóm chỉ ghi nhận `InvalidImageCount` ở lần nhận đầu tiên (`receive_count == 1`). Khi số lần nhận vượt `maxReceiveCount`, SQS chuyển tin nhắn sang `wildfire-inference-dlq`.
+
+Ở hàng dưới cùng của Hình 1, CloudWatch theo dõi số tin nhắn đang chờ trong DLQ. Nhóm dùng cùng chủ đề SNS `wildfire-ops-alarm-topic` để nhận email từ hai cảnh báo `WildfireInferenceDLQNotEmpty` và `WildfireWorkerErrors`.
+
+![Lịch sử cảnh báo WildfireInferenceDLQNotEmpty trong CloudWatch](/images/5-Workshop/5.6-Monitoring-Testing/14_dlq_alarm_history.png)
+
+*Hình 3. Lúc 07:51:18 UTC ngày 14/12/2026, cảnh báo DLQ chuyển từ **OK** sang **In alarm** và CloudWatch gửi thông báo đến SNS thành công.*
+
+#### Thời hạn lưu trữ dữ liệu
+Nhóm đặt thời hạn lưu trữ riêng cho từng dịch vụ.
+
+* **Amazon S3 Lifecycle (`iam/s3-lifecycle-uploads.json`):** Đặt thời hạn cho ảnh GeoTIFF gốc trong `uploads/` là **1 ngày** và ảnh kết quả `results/` là **7 ngày**.
 * **Amazon DynamoDB (On-Demand):** Bật **TTL 7 ngày** tự động dọn bản ghi job cũ miễn phí.
 * **Amazon ECR Lifecycle:** Chỉ giữ tối đa **2 image mới nhất** (`583 MiB`/image), tự động xóa bản push nháp cũ.
 * **Amazon CloudWatch Logs:** Đặt retention cố định **14 ngày** thay vì giữ vô thời hạn (`Never Expire`).
@@ -63,10 +82,9 @@ Tại thời điểm chụp AWS Budgets, chi phí đã ghi nhận là 0,00 USD v
 }
 ```
 
-#### Trụ cột 3 — Cách ly lỗi (DLQ) & Cảnh báo Vận hành / Ngân sách thời gian thực
-* **Bước (3) — Cô lập lỗi không lặp vô hạn:** Ảnh sai định dạng (ví dụ ảnh 3 kênh thay vì 12 kênh Sentinel-2) bị từ chối trong `0.20s`, phát metric `InvalidImageCount` (kiểm tra `receive_count == 1` chống đếm trùng) và đẩy vào **Amazon SQS DLQ** (`wildfire-inference-dlq`).
-* **Bước (4) & (5) — Cảnh báo vận hành tự động:** **CloudWatch Alarms** (`WildfireInferenceDLQNotEmpty`, `WildfireWorkerErrors`) gửi email cảnh báo tức thời qua **Amazon SNS** (`wildfire-ops-alarm-topic`) tới đội vận hành.
-* **Bước 6.** AWS Budgets gửi email khi chi phí thực tế vượt 80% ngân sách 5 USD/tháng, tức 4 USD. Dữ liệu chi phí có độ trễ và các tài nguyên vẫn tiếp tục chạy sau khi có cảnh báo.
+![Hai quy tắc S3 Lifecycle đang bật trên bucket dữ liệu](/images/5-Workshop/5.3-Storage-Queue-Database/03_s3_lifecycle.png)
+
+*Hình 4. Quy tắc cho `uploads/` đặt thời hạn 1 ngày, còn `results/` là 7 ngày. Khi nhóm kiểm tra DLQ, ảnh gốc có thể đã hết hạn.*
 
 ---
 

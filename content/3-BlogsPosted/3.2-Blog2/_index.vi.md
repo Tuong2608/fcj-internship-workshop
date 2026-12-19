@@ -12,7 +12,9 @@ pre: " <b> 3.2. </b> "
 >
 > **Mã nguồn minh họa:** [toane54111/Wirefire_Detect (aws-serverless-deploy)](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
-![Kiến trúc Regional S3 Presigned PUT và Amazon CloudFront OAC](/images/3-BlogsPosted/blog2_presigned_cloudfront_oac.png)
+![Luồng cấp URL ký sẵn, tải ảnh Sentinel-2 lên S3 và nhận kết quả từ Lambda](/images/3-BlogsPosted/blog2_presigned_cloudfront_oac.png)
+
+*Hình 1. Đường màu tím ở giữa là yêu cầu xin URL ký sẵn. Ảnh GeoTIFF 58,36 MB đi theo đường màu xanh lá từ trình duyệt đến S3.*
 
 ---
 
@@ -26,17 +28,17 @@ Nhờ tách hai bước này, tệp ảnh không đi qua HTTP API có giới h�
 
 ---
 
-### 2. Luồng kiến trúc trên sơ đồ (Bước 1 → 7)
+### 2. Từ lúc tải giao diện đến khi nhận kết quả
 
-Hệ thống tách rạch ròi giữa **Control Plane** (chỉ gửi JSON ~100 byte qua API Gateway) và **Data Plane** (upload trực tiếp tệp lớn từ trình duyệt lên S3), đồng thời giữ **100% S3 bucket ở trạng thái Private**:
+Như Hình 1 cho thấy, CloudFront đọc giao diện từ một bucket riêng. Ảnh gốc và kết quả nằm trong bucket dữ liệu. Cả hai bucket đều bật **Block Public Access**.
 
-1. **Bước (1) — Truy cập SPA qua HTTPS:** Trình duyệt người dùng tải giao diện từ **Amazon CloudFront** (`https://de8jw87y3dcyx.cloudfront.net`).
-2. **Bước (2) — Đọc Private S3 qua CloudFront OAC:** CloudFront tự động ký yêu cầu bằng **Origin Access Control (SigV4)** để đọc file tĩnh từ `frontend-bucket` (bật `Block all public access = ON`). Mọi truy cập trực tiếp vào URL S3 gốc đều bị chặn bằng **`HTTP 403 Forbidden`**.
-3. **Bước (3) — Xin URL upload nhẹ (~100 byte):** Trình duyệt gửi JSON metadata (`filename`, `model_mode`) tới `POST /upload-url` với **CORS khóa cứng đúng origin CloudFront**.
-4. **Bước (4) — Proxy Invoke siêu nhẹ:** HTTP API v2 gọi `wildfire-api-handler` (chỉ dùng Python chuẩn + `boto3`, không phụ thuộc gói bên thứ ba).
-5. **Bước (5) — Theo dõi trạng thái & Ký Regional SigV4 URL:** Lambda kiểm tra đuôi `.tif`/`.tiff`, loại bỏ path traversal bằng `Path(filename).name`, lưu trạng thái `PENDING_UPLOAD` (TTL 7 ngày) vào **Amazon DynamoDB** (`WildfireJobs`) và trả về **Regional S3 Presigned PUT URL** hiệu lực **300 giây**.
-6. **Bước (6) — Direct Presigned PUT (24–60 MB):** Trình duyệt dùng `XMLHttpRequest` tải trực tiếp file GeoTIFF lên `data-bucket` (`uploads/<job_id>/<filename>`) kèm thanh tiến trình thực tế — **bỏ qua hoàn toàn giới hạn 10 MB của API Gateway**.
-7. **Bước (7) — Kích hoạt AI Worker bất đồng bộ:** Ngay khi ghi tệp xong, **S3 Event Notification** (`prefix=uploads/`, nhận cả `.tif` và `.tiff`) đẩy sự kiện vào **Amazon SQS** (`wildfire-inference-queue`). Khi suy luận xong, ảnh kết quả và báo cáo JSON cũng được cấp quyền đọc tạm qua **Presigned GET URL** (hiệu lực **1 giờ**).
+1. **Truy cập SPA qua HTTPS:** Trình duyệt người dùng tải giao diện từ **Amazon CloudFront** (`https://de8jw87y3dcyx.cloudfront.net`).
+2. **Đọc Private S3 qua CloudFront OAC:** CloudFront tự động ký yêu cầu bằng **Origin Access Control (SigV4)** để đọc file tĩnh từ `frontend-bucket` (bật `Block all public access = ON`). Nếu đọc trực tiếp `index.html` từ S3 mà không xác thực, trình duyệt nhận **`HTTP 403 Forbidden`**.
+3. **Xin URL upload nhẹ (~100 byte):** Trình duyệt gửi JSON metadata (`filename`, `model_mode`) tới `POST /upload-url` với **CORS khóa cứng đúng origin CloudFront**.
+4. API Gateway chuyển phần JSON đến hàm Lambda `wildfire-api-handler`.
+5. **Theo dõi trạng thái & Ký Regional SigV4 URL:** Lambda kiểm tra đuôi `.tif`/`.tiff`, loại bỏ path traversal bằng `Path(filename).name`, lưu trạng thái `PENDING_UPLOAD` (TTL 7 ngày) vào **Amazon DynamoDB** (`WildfireJobs`) và trả về **Regional S3 Presigned PUT URL** hiệu lực **300 giây**.
+6. **Direct Presigned PUT (24–60 MB):** Trình duyệt dùng `XMLHttpRequest` tải trực tiếp file GeoTIFF lên `data-bucket` (`uploads/<job_id>/<filename>`) kèm thanh tiến trình thực tế — **bỏ qua hoàn toàn giới hạn 10 MB của API Gateway**.
+7. **Kích hoạt AI Worker bất đồng bộ:** Ngay khi ghi tệp xong, **S3 Event Notification** (`prefix=uploads/`, nhận cả `.tif` và `.tiff`) đẩy sự kiện vào **Amazon SQS** (`wildfire-inference-queue`). Khi suy luận xong, ảnh kết quả và báo cáo JSON cũng được cấp quyền đọc tạm qua **Presigned GET URL** (hiệu lực **1 giờ**).
 
 ---
 
@@ -109,9 +111,17 @@ Một [URL ký sẵn của S3](https://docs.aws.amazon.com/AmazonS3/latest/userg
 
 CORS giới hạn quyền đọc phản hồi của trình duyệt theo origin. API công khai vẫn cần cơ chế xác thực và phân quyền nếu dùng với dữ liệu riêng.
 
+![Bucket policy của S3 cho phép CloudFront đọc tệp giao diện](/images/3-BlogsPosted/blog2_s3_bucket_policy.png)
+
+*Hình 2. Điều kiện `AWS:SourceArn` giới hạn quyền `s3:GetObject` của CloudFront cho đúng distribution của nhóm.*
+
 ---
 
 ### 4. Kết quả kiểm chứng thực tế trên AWS (`ap-southeast-1`)
+
+![Kết quả ba lệnh curl kiểm tra CloudFront, S3 và API](/images/3-BlogsPosted/blog2_http_checks.png)
+
+*Hình 3. Trang chủ qua CloudFront và API `/health` đều trả về HTTP 200. Khi đọc trực tiếp `index.html` từ S3 mà không xác thực, nhóm nhận HTTP 403 như mong đợi.*
 
 | Hạng mục kiểm thử | Cấu hình / Tệp thử nghiệm | Kết quả thực đo |
 | :--- | :--- | :--- |
@@ -119,7 +129,7 @@ CORS giới hạn quyền đọc phản hồi của trình duyệt theo origin. 
 | **Truy cập trực tiếp S3 Frontend URL** | Truy cập thẳng endpoint S3 `frontend-bucket` | **`HTTP 403 Forbidden (AccessDenied)`** |
 | **Direct Presigned PUT (`EMSR214`)** | GeoTIFF 12 kênh **`24.08 MiB`** (`s3.ap-southeast-1.amazonaws.com`) | **Thành công trong `11.32s`**, không 307 Redirect |
 | **Direct Presigned PUT (cảnh lớn)** | GeoTIFF 12 kênh **`58.36 MiB`** (`1527 × 1127 px`) | **Thành công**, gửi thẳng tới S3 |
-| **Kiểm soát CORS Production** | Header `Access-Control-Allow-Origin` trên HTTP API v2 | Khóa duy nhất origin CloudFront, không dùng `*` |
+| **Kiểm tra CORS** | Gọi `/health` với `Origin` của trang web | **`HTTP 200 OK`**, `Access-Control-Allow-Origin` khớp với origin CloudFront |
 
 Giao diện và bài Facebook ghi “MB”. Mã giao diện chia số byte cho 1.048.576 nên bảng trên dùng đơn vị MiB. Chẳng hạn, ảnh EMSR214 có 25.250.378 byte, tương đương 24,08 MiB.
 

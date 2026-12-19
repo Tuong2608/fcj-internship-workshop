@@ -12,7 +12,9 @@ pre: " <b> 3.2. </b> "
 >
 > **Source Code:** [toane54111/Wirefire_Detect (aws-serverless-deploy)](https://github.com/toane54111/Wirefire_Detect/tree/main/aws-serverless-deploy)
 
-![Regional S3 Presigned PUT and Amazon CloudFront OAC Architecture](/images/3-BlogsPosted/blog2_presigned_cloudfront_oac.png)
+![Presigned URL request, Sentinel-2 upload to S3 and results from Lambda](/images/3-BlogsPosted/blog2_presigned_cloudfront_oac.png)
+
+*Figure 1. The middle purple arrows show the request for a presigned URL. The green arrow shows the 58.36 MB GeoTIFF going straight from the browser to S3.*
 
 ---
 
@@ -26,17 +28,17 @@ On the frontend delivery side, exposing an S3 bucket via public **S3 Static Webs
 
 ---
 
-### 2. Architecture Walkthrough (Steps 1 → 7)
+### 2. From loading the web app to downloading the results
 
-Our architecture strictly separates the tiny **Control Plane** (~100-byte JSON over API Gateway) from the large **Data Plane** (direct browser-to-S3 uploads), keeping **100% of S3 buckets private**:
+In Figure 1, CloudFront reads the web app from one bucket. The second bucket holds the input images and results. Both buckets have **Block Public Access** enabled.
 
-1. **Step (1) — HTTPS SPA Request:** End users load the web application over HTTPS from **Amazon CloudFront** (`https://de8jw87y3dcyx.cloudfront.net`).
-2. **Step (2) — OAC SigV4 Origin Read:** CloudFront signs origin requests using **Origin Access Control (SigV4)** to read static assets from `frontend-bucket` (`Block all public access = ON`). Any direct request to the S3 endpoint is rejected with **`HTTP 403 Forbidden`**.
-3. **Step (3) — Lightweight Upload Handshake (~100 bytes):** The SPA sends a tiny JSON body (`filename`, `model_mode`) to `POST /upload-url` under strict CloudFront-origin CORS.
-4. **Step (4) — Instant Proxy Invoke:** HTTP API v2 invokes `wildfire-api-handler` (built purely with Python stdlib + `boto3`, zero third-party packages).
-5. **Step (5) — Job Tracking & Regional SigV4 Signing:** The Lambda validates `.tif`/`.tiff` extensions, strips path traversal via `Path(filename).name`, writes a `PENDING_UPLOAD` item (7-day TTL) into **Amazon DynamoDB** (`WildfireJobs`), and returns a **300-second Regional S3 Presigned PUT URL**.
-6. **Step (6) — Direct Presigned PUT (24–60 MB):** The browser uploads the GeoTIFF directly to `data-bucket` (`uploads/<job_id>/<filename>`) via `XMLHttpRequest` with live upload progress — completely **bypassing API Gateway's 10 MB cap**.
-7. **Step (7) — Asynchronous Worker Trigger:** As soon as the upload finishes, **S3 Event Notifications** (`prefix=uploads/`, matching both `.tif` and `.tiff`) enqueue a message into **Amazon SQS** (`wildfire-inference-queue`). Finished PNG overlays and JSON reports are later served via **1-hour Presigned GET URLs**, keeping both buckets 100% private.
+1. **HTTPS SPA Request:** End users load the web application over HTTPS from **Amazon CloudFront** (`https://de8jw87y3dcyx.cloudfront.net`).
+2. **OAC SigV4 Origin Read:** CloudFront signs origin requests using **Origin Access Control (SigV4)** to read static assets from `frontend-bucket` (`Block all public access = ON`). An anonymous request directly to the S3 endpoint is rejected with **`HTTP 403 Forbidden`**.
+3. **Lightweight Upload Handshake (~100 bytes):** The SPA sends a tiny JSON body (`filename`, `model_mode`) to `POST /upload-url` under strict CloudFront-origin CORS.
+4. API Gateway passes the JSON payload to the `wildfire-api-handler` Lambda function.
+5. **Job Tracking & Regional SigV4 Signing:** The Lambda validates `.tif`/`.tiff` extensions, strips path traversal via `Path(filename).name`, writes a `PENDING_UPLOAD` item (7-day TTL) into **Amazon DynamoDB** (`WildfireJobs`), and returns a **300-second Regional S3 Presigned PUT URL**.
+6. **Direct Presigned PUT (24–60 MB):** The browser uploads the GeoTIFF directly to `data-bucket` (`uploads/<job_id>/<filename>`) via `XMLHttpRequest` with live upload progress — completely **bypassing API Gateway's 10 MB cap**.
+7. **Asynchronous Worker Trigger:** As soon as the upload finishes, **S3 Event Notifications** (`prefix=uploads/`, matching both `.tif` and `.tiff`) enqueue a message into **Amazon SQS** (`wildfire-inference-queue`). Finished PNG overlays and JSON reports are later served via **1-hour Presigned GET URLs**, keeping both buckets 100% private.
 
 ---
 
@@ -109,9 +111,17 @@ An [S3 presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/usin
 
 CORS limits which origins can read responses in a browser. A public API still needs authentication and authorization before handling private data.
 
+![S3 bucket policy granting CloudFront read access to the web app](/images/3-BlogsPosted/blog2_s3_bucket_policy.png)
+
+*Figure 2. The `AWS:SourceArn` condition restricts CloudFront’s `s3:GetObject` permission to the team’s distribution.*
+
 ---
 
 ### 4. Live AWS Verification Results (`ap-southeast-1`)
+
+![Three curl checks for CloudFront, S3 and the API](/images/3-BlogsPosted/blog2_http_checks.png)
+
+*Figure 3. The CloudFront home page and `/health` both returned HTTP 200. An anonymous request for `index.html` directly from S3 returned HTTP 403 as expected.*
 
 | Verification Check | Target / Payload | Verified Production Result |
 | :--- | :--- | :--- |
@@ -119,7 +129,7 @@ CORS limits which origins can read responses in a browser. A public API still ne
 | **Direct S3 Frontend Access** | Direct request to `frontend-bucket` S3 endpoint | **`HTTP 403 Forbidden (AccessDenied)`** |
 | **Direct Presigned PUT (`EMSR214`)** | 12-band GeoTIFF **`24.08 MiB`** (`s3.ap-southeast-1.amazonaws.com`) | **Successful upload in `11.32s`**, zero 307 Redirects |
 | **Direct Presigned PUT (Large Scene)** | 12-band GeoTIFF **`58.36 MiB`** (`1527 × 1127 px`) | **Successful upload**, sent directly to S3 |
-| **Production CORS Enforcement** | `Access-Control-Allow-Origin` on HTTP API v2 | Strictly locked to CloudFront origin (no wildcard `*`) |
+| **CORS check** | Call `/health` with the web app’s `Origin` | **`HTTP 200 OK`**, `Access-Control-Allow-Origin` matches the CloudFront origin |
 
 The interface and the Facebook post label file sizes as “MB”. The interface divides the byte count by 1,048,576, so the table uses MiB. For example, the EMSR214 file contains 25,250,378 bytes, or 24.08 MiB.
 
