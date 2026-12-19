@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This page summarizes my weekly worklog throughout the First Cloud AI Journey (FCAJ) internship program. Over the 12-week internship schedule (from 28 September 2026 to the 20 December 2026 submission deadline), I record office session activities (Daily Worklog) as well as remote self-study, architecture research, and project implementation (Weekly Worklog):
+This page summarizes my weekly worklog throughout the First Cloud AI Journey (FCAJ) internship program. Over the 12-week internship schedule (from 01 October 2026 to the 20 December 2026 submission deadline), I record office session activities (Daily Worklog) as well as remote self-study, architecture research, and project implementation (Weekly Worklog):
 
-**Week 1 (28/09–02/10/2026):** [Reviewing Cloud Computing fundamentals and studying the FCAJ internship program and rules](1.1-week1/)
+**Week 1 (01–02/10/2026):** [Reviewing Cloud Computing fundamentals and studying the FCAJ internship program and rules](1.1-week1/)
 
 **Week 2 (05–09/10/2026):** [Creating an AWS account and getting started with AWS Budgets, AWS Support, and AWS IAM](1.2-week2/)
 

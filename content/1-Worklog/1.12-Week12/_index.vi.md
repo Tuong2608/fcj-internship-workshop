@@ -19,6 +19,7 @@ pre: " <b> 1.12. </b> "
 - **Rà soát và hoàn thiện Workshop cùng Trần Quang Toản:**
   - Kiểm tra đối chiếu hệ thống thực tế với barem chấm điểm FCAJ: rà soát IAM Role theo nguyên tắc Least Privilege, xác nhận không lộ credentials trên GitHub, đối chiếu tài nguyên chạy thật khớp đúng với sơ đồ draw.io `.xml`.
   - Kiểm tra CloudWatch Logs/Alarms, hoàn thiện số liệu bảng AWS Pricing Calculator và danh sách các bước Clean-up dọn dẹp tài nguyên sau thực hành.
+  - Chụp và che thông tin nhạy cảm (Account ID, email, ARN) trên 44 ảnh AWS Console minh chứng cho mục Workshop; chạy thử cảnh cháy rừng Hoàng Liên Sơn, Sa Pa (`VN_HoangLien_SaPa_20240306_S2L2A.tif`) với kết quả `252.60 ha` và xác nhận cảnh báo email SNS.
 
 ### Kết quả và bài học
 
@@ -49,8 +50,8 @@ pre: " <b> 1.12. </b> "
 
 | Ngày | Nội dung | Trạng thái / Tài liệu |
 |---|---|---|
-| 14/12/2026 | **Buổi 10 (Văn phòng):** Học các bài còn lại về Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD Serverless (`000084`), Athena (`000106`); rà soát bảo mật, CloudWatch và Cost Workshop cùng Trần Quang Toản. | Đã hoàn thành — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
-| 15-18/12/2026 | Chụp và kiểm duyệt 44 ảnh AWS Console (che kín Account ID, email, ARN), chạy thử cảnh Hoàng Liên (`VN_HoangLien_SaPa_20240306_S2L2A.tif`), hoàn thiện và đăng Blog 2 và Blog 3 lên AWS Study Group. | Đã hoàn thành |
+| 14/12/2026 | **Buổi 10 (Văn phòng):** Học các bài còn lại về Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD Serverless (`000084`), Athena (`000106`); rà soát bảo mật, CloudWatch và Cost Workshop cùng Trần Quang Toản; chụp 44 ảnh AWS Console (đã che thông tin nhạy cảm) và chạy thử cảnh Hoàng Liên Sơn (`VN_HoangLien_SaPa_20240306_S2L2A.tif`, `252.60 ha`). | Đã hoàn thành — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
+| 15-18/12/2026 | Kiểm duyệt lại toàn bộ ảnh chụp minh chứng, biên tập và đăng Blog 2 và Blog 3 lên AWS Study Group. | Đã hoàn thành |
 | 19/12/2026 | **Event 3 (Thứ Bảy):** Tham dự *The Software Factory: What It Means for the Next Generation* tại tầng 26 Bitexco (Sessions 01 đến 04), chụp ảnh check-in rõ mặt để chốt đủ 3/3 Event; ghép hoàn chỉnh phần chung nhóm (`2-Proposal`, `3-BlogsPosted`, `5-Workshop`), cập nhật `4.3-Event3` và kiểm tra toàn bộ site Hugo song ngữ trên GitHub Pages. | Đã hoàn thành |
 | 20/12/2026 | Nộp link báo cáo cá nhân trên FCAJ Portal và đại diện nhóm nộp `summary.md` + `wildfire-aws-architecture.xml` trên FCAJ Submission trước hạn chót. | Sẵn sàng nộp (hạn 20/12) |
 

@@ -36,7 +36,7 @@ pre: " <b> 1.1. </b> "
 
 ---
 
-## Weekly Worklog — 28/09–02/10/2026
+## Weekly Worklog — 01–02/10/2026
 
 ### Mục tiêu trong tuần
 
@@ -48,9 +48,8 @@ pre: " <b> 1.1. </b> "
 
 | Ngày | Nội dung | Tài liệu |
 |---|---|---|
-| 28–29/09/2026 | Tìm hiểu tổng quan chương trình FCAJ, quy trình đăng ký Portal và toàn bộ nội quy văn phòng tại Bitexco T26. | [FCAJ Internship Guide](https://hcm-rules.awsfcaj.com/internship) |
-| 30/09–01/10/2026 | Tự ôn tập kiến thức điện toán đám mây (IaaS/PaaS/SaaS, hạ tầng toàn cầu AWS, mô hình trách nhiệm chung và các nhóm dịch vụ chính). | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
-| 02/10/2026 | Xem trước lộ trình First Cloud Journey và chuẩn bị môi trường làm việc cá nhân cho buổi đầu lên văn phòng. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 01/10/2026 | Tìm hiểu tổng quan chương trình FCAJ, quy trình đăng ký Portal, nội quy văn phòng Bitexco T26 và tự ôn tập nền tảng điện toán đám mây (IaaS/PaaS/SaaS, hạ tầng toàn cầu AWS, mô hình trách nhiệm chung). | [FCAJ Internship Guide](https://hcm-rules.awsfcaj.com/internship), [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
+| 02/10/2026 | Hệ thống lại các nhóm dịch vụ AWS cốt lõi (EC2, Lambda, S3, VPC, RDS, DynamoDB, IAM), xem trước lộ trình First Cloud Journey và chuẩn bị môi trường làm việc cá nhân cho tuần thực hành đầu tiên. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
 
 ### Kết quả đạt được
 

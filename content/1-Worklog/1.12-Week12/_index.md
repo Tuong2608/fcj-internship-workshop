@@ -19,6 +19,7 @@ pre: " <b> 1.12. </b> "
 - **Workshop audit & finalization with Trần Quang Toản:**
   - Audited the live implementation against the FCAJ scoring rubric: verified Least Privilege IAM roles, confirmed zero hard-coded credentials on GitHub, and verified Production parity with the draw.io `.xml` architecture.
   - Checked CloudWatch Logs/Alarms, finalized AWS Pricing Calculator figures, and documented the resource Clean-up guide.
+  - Captured and redacted 44 AWS Console screenshots (hiding Account ID, emails, ARNs) for the Workshop documentation; ran the live Hoàng Liên Sơn, Sa Pa scene test (`VN_HoangLien_SaPa_20240306_S2L2A.tif`) producing `252.60 ha` and verified the SNS alert email.
 
 ### Results and lessons learned
 
@@ -49,8 +50,8 @@ pre: " <b> 1.12. </b> "
 
 | Date | Activity | Status / Reference |
 |---|---|---|
-| 14 December 2026 | **Session 10 (Office):** Studied Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD for Serverless (`000084`), and Athena (`000106`); audited IAM security, CloudWatch, and Cost sections with Trần Quang Toản. | Completed — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
-| 15-18 December 2026 | Captured and redacted 44 AWS Console screenshots (hiding Account ID, emails, ARNs), ran the live Hoàng Liên scene test (`VN_HoangLien_SaPa_20240306_S2L2A.tif`), and published Blogs 2 and 3 on AWS Study Group. | Completed |
+| 14 December 2026 | **Session 10 (Office):** Studied Security Hub (`000018`), KMS (`000033`), Secrets Manager (`000096`), CI/CD for Serverless (`000084`), and Athena (`000106`); audited IAM security, CloudWatch, and Cost sections with Trần Quang Toản; captured and redacted 44 AWS Console screenshots and ran the live Hoàng Liên scene test (`VN_HoangLien_SaPa_20240306_S2L2A.tif`, `252.60 ha`). | Completed — [Security Hub](https://000018.awsfcaj.com/), [FCAJ Scoring](https://hcm-rules.awsfcaj.com/scoring) |
+| 15-18 December 2026 | Audited redacted evidence screenshots and edited/published Blogs 2 and 3 on AWS Study Group. | Completed |
 | 19 December 2026 | **Event 3 (Saturday):** Attended *The Software Factory: What It Means for the Next Generation* at Bitexco Floor 26 (Sessions 01 to 04) with clear-face check-in photo to reach 3/3 events; integrated the shared group sections (`2-Proposal`, `3-BlogsPosted`, `5-Workshop`), added `4.3-Event3`, and verified the live bilingual Hugo site. | Completed |
 | 20 December 2026 | Submit the individual report URL on FCAJ Portal and submit `summary.md` + `wildfire-aws-architecture.xml` on FCAJ Submission before the deadline. | Ready to submit (Deadline) |
 

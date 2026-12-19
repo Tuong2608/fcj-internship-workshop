@@ -36,7 +36,7 @@ pre: " <b> 1.1. </b> "
 
 ---
 
-## Weekly Worklog — 28 September–02 October 2026
+## Weekly Worklog — 01–02 October 2026
 
 ### Weekly objectives
 
@@ -48,9 +48,8 @@ pre: " <b> 1.1. </b> "
 
 | Date | Activity | Reference |
 |---|---|---|
-| 28–29 September 2026 | Reviewed the FCAJ program overview, Portal booking workflow, and Bitexco Floor 26 office regulations. | [FCAJ Internship Handbook](https://hcm-rules.awsfcaj.com/internship) |
-| 30 September–01 October 2026 | Self-reviewed Cloud Computing fundamentals (IaaS/PaaS/SaaS, AWS Global Infrastructure, Shared Responsibility Model, and core service groups). | [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
-| 02 October 2026 | Previewed the First Cloud Journey learning path and prepared local tools for the first office session. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 01 October 2026 | Reviewed the FCAJ program overview, Portal booking workflow, Bitexco Floor 26 office regulations, and self-reviewed Cloud Computing fundamentals (IaaS/PaaS/SaaS, AWS Global Infrastructure, Shared Responsibility Model). | [FCAJ Internship Handbook](https://hcm-rules.awsfcaj.com/internship), [AWS Overview](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html) |
+| 02 October 2026 | Revisited core AWS service groups (EC2, Lambda, S3, VPC, RDS, DynamoDB, IAM), previewed the First Cloud Journey learning path, and prepared local tools for the first office session. | [First Cloud Journey](https://cloudjourney.awsfcaj.com/) |
 
 ### Weekly results
 

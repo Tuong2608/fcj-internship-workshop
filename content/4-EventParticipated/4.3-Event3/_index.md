@@ -11,7 +11,7 @@ pre: " <b> 4.3. </b> "
 ### Event Information
 
 - **Event Name:** The Software Factory: What It Means for the Next Generation
-- **Organizers:** Dương Phúc Khang, Thien Lu (~118 attendees)
+- **Organizers:** Durrow Jones & First Cloud AI Journey (FCAJ) (Luma hosts: Dương Phúc Khang, Thien Lu; ~118 attendees)
 - **Date & Time:** 09:00 - 12:00 (GMT+7), Saturday, 19 December 2026
 - **Location:** 26th Floor, Bitexco Financial Tower, 02 Hai Trieu Street, District 1, Ho Chi Minh City
 - **Role:** Attendee

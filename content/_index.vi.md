@@ -1,6 +1,6 @@
 ---
 title: "Báo cáo thực tập"
-date: 2026-11-30
+date: 2026-12-19
 weight: 1
 chapter: false
 ---
@@ -16,8 +16,6 @@ chapter: false
 &emsp; **Trường:** Trường Đại học Công nghệ Kỹ thuật TP.HCM
 
 &emsp; **Ngành:** Công nghệ thông tin
-
-&emsp; **Lớp:** AWS102026
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 

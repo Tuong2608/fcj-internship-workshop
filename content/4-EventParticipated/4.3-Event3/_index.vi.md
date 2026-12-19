@@ -11,7 +11,7 @@ pre: " <b> 4.3. </b> "
 ### Thông tin chung
 
 - **Tên sự kiện:** The Software Factory: What It Means for the Next Generation
-- **Đơn vị / Người tổ chức:** Dương Phúc Khang, Thien Lu (khoảng 118 người tham dự)
+- **Đơn vị / Người tổ chức:** Durrow Jones & First Cloud AI Journey (FCAJ) (host trên Luma: Dương Phúc Khang, Thien Lu; khoảng 118 người tham dự)
 - **Thời gian:** 09:00 - 12:00 (GMT+7), Thứ Bảy ngày 19/12/2026
 - **Địa điểm:** Tầng 26, Tòa nhà Bitexco Financial Tower, số 02 Hải Triều, Quận 1, TP. Hồ Chí Minh
 - **Vai trò tham gia:** Người tham dự (Attendee)

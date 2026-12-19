@@ -1,6 +1,6 @@
 ---
 title: "Self-Assessment"
-date: 2026-12-14
+date: 2026-12-19
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
@@ -21,7 +21,7 @@ Below is an objective self-assessment across the internship evaluation criteria:
 | 5 | **Discipline** | Adhering to schedules, rules, and workplace processes | ✅ | ☐ | ☐ | Consistently followed booking cutoffs before 17:00, security desk check-in windows, dual Portal check-in/check-out rules, dress code, and Bitexco Floor 26 workspace conduct. |
 | 6 | **Progressive mindset** | Openness to feedback and continuous improvement | ✅ | ☐ | ☐ | Regularly audited work against the FCAJ scoring rubric and mentor feedback, fixing formatting, screenshot standards, and IAM security details promptly. |
 | 7 | **Communication** | Presenting ideas and reporting progress clearly | ☐ | ✅ | ☐ | Documented worklogs and event reports clearly in both Vietnamese and English, while continuing to sharpen concise live technical presentation skills. |
-| 8 | **Teamwork** | Collaborating effectively with teammates | ✅ | ☐ | ☐ | Maintained clear task division with Trần Quang Toản (core 12-band XLAS processing and containerization on his side; AWS infrastructure, Hugo documentation, cost analysis, and architecture alignment on mine). |
+| 8 | **Teamwork** | Collaborating effectively with teammates | ✅ | ☐ | ☐ | Maintained clear task division with Trần Quang Toản (Sentinel-2 processing, ONNX optimization, job API, and Docker/ECR/Lambda worker on his side; Web GIS map interface, API/CORS integration, IAM/S3/CloudFront OAC/SQS/DLQ/DynamoDB/CloudWatch/SNS setup, joint testing, console evidence, cost estimation, and Hugo documentation on mine). |
 | 9 | **Professional conduct** | Respecting peers, mentors, and the workplace environment | ✅ | ☐ | ☐ | Maintained courteous, professional behavior toward admins, mentors, building staff, and fellow interns throughout office days and community events. |
 | 10 | **Problem-solving skills** | Diagnosing issues and proposing practical solutions | ☐ | ✅ | ☐ | Debugged real issues during labs (restoring a missing Internet Gateway on Default VPC, fixing `Decimal` type mismatches in DynamoDB, and selecting Lambda Container Images over EC2 GPUs to eliminate idle compute cost). |
 | 11 | **Contribution to Workshop / Project** | Work impact, practical improvements, team contribution | ✅ | ☐ | ☐ | Helped translate our 12-band satellite wildfire detection coursework into an event-driven Serverless AWS pipeline, built the bilingual Hugo report site, and verified alignment with the Well-Architected pillars. |

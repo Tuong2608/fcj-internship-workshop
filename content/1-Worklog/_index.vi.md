@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Trang này tổng hợp nhật ký công việc (Worklog) của tôi trong suốt quá trình tham gia chương trình thực tập First Cloud AI Journey (FCAJ). Trong lộ trình thực tập kéo dài 12 tuần (từ 28/09/2026 đến mốc nộp Workshop 20/12/2026), tôi ghi nhận chi tiết các buổi làm việc tại văn phòng (Daily Worklog) cùng quá trình tự học, nghiên cứu và triển khai đồ án hàng tuần (Weekly Worklog):
+Trang này tổng hợp nhật ký công việc (Worklog) của tôi trong suốt quá trình tham gia chương trình thực tập First Cloud AI Journey (FCAJ). Trong lộ trình thực tập kéo dài 12 tuần (từ 01/10/2026 đến mốc nộp Workshop 20/12/2026), tôi ghi nhận chi tiết các buổi làm việc tại văn phòng (Daily Worklog) cùng quá trình tự học, nghiên cứu và triển khai đồ án hàng tuần (Weekly Worklog):
 
-**Tuần 1 (28/09–02/10/2026):** [Ôn tập kiến thức nền tảng điện toán đám mây và tìm hiểu chương trình, nội quy thực tập FCAJ](1.1-week1/)
+**Tuần 1 (01–02/10/2026):** [Ôn tập kiến thức nền tảng điện toán đám mây và tìm hiểu chương trình, nội quy thực tập FCAJ](1.1-week1/)
 
 **Tuần 2 (05–09/10/2026):** [Khởi tạo tài khoản AWS và làm quen với AWS Budgets, AWS Support, AWS IAM](1.2-week2/)
 

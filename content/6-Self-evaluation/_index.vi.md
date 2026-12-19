@@ -1,6 +1,6 @@
 ---
 title: "Tự đánh giá"
-date: 2026-12-14
+date: 2026-12-19
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
@@ -21,7 +21,7 @@ Dưới đây là phần tự đánh giá khách quan của mình theo từng ti
 | 5 | **Kỷ luật** | Tuân thủ giờ giấc, nội quy, quy trình làm việc | ✅ | ☐ | ☐ | Tuân thủ đúng quy định đặt lịch trước 17:00, khung giờ check-in bảo vệ, điểm danh 2 lần trên Portal, trang phục và giữ gìn vệ sinh phòng Amazon Q tại tầng 26 Bitexco. |
 | 6 | **Tính cầu tiến** | Sẵn sàng nhận feedback và cải thiện bản thân | ✅ | ☐ | ☐ | Luôn đối chiếu lại bài làm theo barem chấm điểm và các góp ý từ mentor, sửa ngay các điểm thiếu sót ở báo cáo, hình ảnh và kiểm tra bảo mật IAM. |
 | 7 | **Giao tiếp** | Trình bày ý tưởng, báo cáo công việc rõ ràng | ☐ | ✅ | ☐ | Trình bày mạch lạc nội dung Worklog và bài thu hoạch sự kiện bằng cả tiếng Việt và tiếng Anh, nhưng cần rèn thêm khả năng diễn đạt ngắn gọn khi thuyết trình kỹ thuật trực tiếp. |
-| 8 | **Hợp tác nhóm** | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm | ✅ | ☐ | ☐ | Phân công rõ ràng với bạn Trần Quang Toản (bạn phụ trách lõi xử lý ảnh XLAS và đóng gói, mình phụ trách hạ tầng AWS, báo cáo Hugo, chi phí và đối chiếu kiến trúc), phối hợp giữ đúng tiến độ chung. |
+| 8 | **Hợp tác nhóm** | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm | ✅ | ☐ | ☐ | Phân công rõ ràng với bạn Trần Quang Toản (bạn phụ trách xử lý ảnh Sentinel-2, tối ưu ONNX, viết API tạo tác vụ và đóng gói Docker/ECR/Lambda worker; mình phụ trách giao diện bản đồ Web GIS, tích hợp API/CORS, cấu hình IAM/S3/CloudFront OAC/SQS/DLQ/DynamoDB/CloudWatch/SNS, kiểm thử chéo, chụp ảnh minh chứng, dự toán chi phí và tài liệu Hugo), phối hợp giữ đúng tiến độ chung. |
 | 9 | **Ứng xử chuyên nghiệp** | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc | ✅ | ☐ | ☐ | Giữ thái độ lịch sự với anh chị admin, mentor, bảo vệ tòa nhà và các bạn thực tập sinh khác trong cả buổi làm việc lẫn sự kiện cộng đồng. |
 | 10 | **Tư duy giải quyết vấn đề** | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo | ☐ | ✅ | ☐ | Giải quyết tốt các sự cố thực tế trong quá trình làm lab (sửa Default VPC bị mất Internet Gateway, xử lý kiểu `Decimal` trong DynamoDB, chọn Lambda Container Image thay cho EC2 GPU để giảm chi phí chờ). |
 | 11 | **Đóng góp cho Workshop / Dự án** | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ nhóm | ✅ | ☐ | ☐ | Chuyển hóa thành công bài toán xử lý ảnh vệ tinh 12 kênh từ đồ án môn học sang luồng Serverless hướng sự kiện trên AWS, hoàn thiện website báo cáo song ngữ và kiểm tra chéo theo 5 trụ cột Well-Architected. |

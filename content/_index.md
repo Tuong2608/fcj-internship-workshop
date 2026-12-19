@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2026-11-30
+date: 2026-12-19
 weight: 1
 chapter: false
 ---
@@ -17,8 +17,6 @@ chapter: false
 &emsp; **University:** Ho Chi Minh City University of Technology and Engineering
 
 &emsp; **Major:** Information Technology
-
-&emsp; **Class:** AWS102026
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
