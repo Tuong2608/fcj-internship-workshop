@@ -11,7 +11,7 @@ chapter: false
 
 &emsp; **Số điện thoại:** 0948843367
 
-&emsp; **Email:** tranvantuonggl017@gmail.com
+&emsp; **Email:** 23110170@student.hcmute.edu.vn
 
 &emsp; **Trường:** Trường Đại học Công nghệ Kỹ thuật TP.HCM
 

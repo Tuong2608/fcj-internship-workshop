@@ -12,7 +12,7 @@ chapter: false
 
 &emsp; **Phone Number:** 0948843367
 
-&emsp; **Email:** tranvantuonggl017@gmail.com
+&emsp; **Email:** 23110170@student.hcmute.edu.vn
 
 &emsp; **University:** Ho Chi Minh City University of Technology and Engineering
 
